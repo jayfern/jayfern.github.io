@@ -293,7 +293,7 @@ main { margin-left: var(--nav-w); }
 @media (max-width: 800px) { .dossier { grid-template-columns: 1fr; } }
 
 /* ============================================================
-   SHELF (reading.html, rendered by js/bookshelf.js)
+   SHELF (shelf.html, rendered by js/bookshelf.js)
    ============================================================ */
 
 /* layout knobs. The script changes --top-space and --floor-h when ROOM_BACKGROUND is set. */

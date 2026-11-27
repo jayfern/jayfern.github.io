@@ -5,7 +5,7 @@
 |---|---|---|
 | `index.html` | launch page/about.
 | `resume.html` | obviously resume.
-| `reading.html` | media shelf.
+| `shelf.html` | media shelf.
 | `technical.html` | display for tech projects/dashboards.
 | `theatre.html` | theatre portfolio.
 | `blog.html` | substack.
