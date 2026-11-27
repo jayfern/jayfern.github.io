@@ -590,6 +590,7 @@ a.works__title:hover { color: var(--accent); }
 
 /* photo column stays in view while the list scrolls */
 .theatre__photos { position: sticky; top: 1.5rem; }
+.theatre:has(> .theatre__photos[hidden]) { grid-template-columns: minmax(0, 1fr); }
 .theatre-photo { margin: 0 0 1.25rem; }
 .theatre-photo img { width: 100%; border-radius: var(--radius); }
 .theatre-photo__ph {
@@ -640,9 +641,14 @@ a.works__title:hover { color: var(--accent); }
 .feature__photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .feature__photos .theatre-photo { margin: 0; }
 .feature__photos .theatre-photo:first-child { grid-column: 1 / -1; } /* lead photo spans the row */
+/* full-width row of mixed-shape photos at one shared height, uncropped:
+   give each figure style="--ar: width/height" of its image */
+.photo-row { grid-column: 1 / -1; display: flex; gap: 1rem; }
+.photo-row .theatre-photo { flex: var(--ar) 1 0; min-width: 0; }
 .feature__show { font-size: 1.15rem; margin: 0 0 0.2em; color: var(--paper-text); }
 .feature__byline { font-size: 0.85rem; font-style: italic; color: var(--muted); }
 .feature__text .feature__byline { color: var(--muted); }
+.photo-credit { grid-column: 1 / -1; margin: 0.5rem 0 0; font-size: 0.78rem; font-style: italic; color: var(--muted); }
 
 /* performing tab: Cyrano and Hamlet side by side, BarePage below */
 .performing__leads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; }
@@ -659,7 +665,7 @@ a.works__title:hover { color: var(--accent); }
   flex: 0 0 100%;
   aspect-ratio: 4/3;
   background: var(--panel);
-  border: 1px dashed var(--line-strong);
+  border: 1px solid var(--line-strong);
   display: flex;
   flex-direction: column;
   align-items: center;

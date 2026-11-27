@@ -56,7 +56,17 @@
     {
       "title": "The Life of a Showgirl: The Encore",
       "artist": "Taylor Swift",
-      "review": "can i get a hear me out on this one. cleveland is slop but it's kind of sweet to have a girl who was raised on a christmas tree farm drop a christmas-style song about her new husband. and babylon is the first song she's released in years that meets taylor expectations. i have no defense for patient zero."
+      "review": "can i get a hear me out on this one. cleveland is slop but it's kind of sweet to hear a girl raised on a christmas tree farm drop a christmas-style song about her new husband. and babylon is the first song she's released in years that meets taylor expectations. unfortuantely i have no defense for patient zero."
+    },
+    {
+      "title": "CONFESSIONS II",
+      "artist": "Madonna",
+      "review": "pretty solid house mix all the way through. i'd play through it at a party for sure, probably not my kind of car music though."
+    },
+    {
+      "title": "The Stranger",
+      "artist": "Billy Joel",
+      "review": "this one's always on rotation. not a new album but felt it deserved an honorable mention for how many replays it's getting from me. anthony's song? well you see, he wrote that for me."
     }
   ],
   "shows": [
@@ -79,6 +89,11 @@
       "title": "Severance, S1-2",
       "creator": "Ben Stiller",
       "review": "got the whole family bandwagoning on this one. will update when complete."
+    },
+    {
+      "title": "The Rings of Power, S3",
+      "creator": "Patrick McKay, J.D. Payne",
+      "review": "um. WOW. i actually haven't seen the first two seasons of this one, but i'm familiar with the peter jackson films. numenor gets brought up. i go (out loud) 'like the fall of numenor?' apparently numenor hasn't fallen yet. #everybodyhatesjay. galadriel and sauron's relationship is fascinatingly structured. there's so much depth and intrigue to each of the characters. thank god s4 is confirmed."
     }
   ],
   "movies": [
@@ -106,6 +121,11 @@
       "title": "Wildwood",
       "director": "Travis Knight, LAIKA Studios",
       "review": "the stop motion animation is stunning. more than worth it for that alone. and all the jokes are really funny. the script is tight, but the screenplay as a whole pulls its punches whenever prue's parents show up. i don't know if the impacts of carnage are well handled, also. missed opportunity to say something meaningful about indigenous populations and limited its sense of place to a shot of portland's voodoo donuts."
+    },
+    {
+      "title": "Dorothy",
+      "director": "Karthik Subburaj",
+      "review": "i liked that it was so unapologetic. the cinematography is vibrant and there's such a strong sense of grit balanced with softness. i loved it."
     }
   ]
 }

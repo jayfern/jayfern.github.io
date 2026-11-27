@@ -17,17 +17,17 @@
 <main>
   <header class="page-header">
     <h1>theatre</h1>
-    <p class="page-header__deck">yeah, i was serious about the theatre thing.</p>
+    <p class="page-header__deck">that's showbiz, baby!</p>
   </header>
 
   <div class="tabs" role="tablist" aria-label="Theatre" data-tabs>
-    <button class="tabs__tab" role="tab" id="tab-writing" aria-controls="panel-writing" aria-selected="true">writing</button>
-    <button class="tabs__tab" role="tab" id="tab-performing" aria-controls="panel-performing" aria-selected="false" tabindex="-1">performing</button>
+    <button class="tabs__tab" role="tab" id="tab-performing" aria-controls="panel-performing" aria-selected="true">performing</button>
+    <button class="tabs__tab" role="tab" id="tab-writing" aria-controls="panel-writing" aria-selected="false" tabindex="-1">writing</button>
     <button class="tabs__tab" role="tab" id="tab-rimalower" aria-controls="panel-rimalower" aria-selected="false" tabindex="-1">the rimalower prize</button>
   </div>
 
   <!-- ============ WRITING ============ -->
-  <section class="section tab-panel theatre" id="panel-writing" role="tabpanel" aria-labelledby="tab-writing">
+  <section class="section tab-panel theatre" id="panel-writing" role="tabpanel" aria-labelledby="tab-writing" hidden>
 
     <div class="theatre__list">
       <h2 class="theatre__heading">plays</h2>
@@ -115,7 +115,7 @@
     </div>
 
     <!-- photos come from data/theatre.json ("photos"); put the image files in assets/theatre/ -->
-    <aside class="theatre__photos" aria-label="Selected photos">
+    <aside class="theatre__photos" aria-label="Selected photos" hidden>
       <h2 class="theatre__heading">selected photos</h2>
       <div id="theatre-photos"></div>
     </aside>
@@ -135,16 +135,17 @@
         so <b>personal that they become universal.</b>
       </p>
       <p>
-         after i read madhuri shekar's <i>A Nice Indian Boy</i> and sanaz toosi's <i>English</i> in 2025, 
-         i was struck. where was the place on campus for theatre like this, where i could see myself more than acting on stage?
+         diving into works like madhuri shekar's <i>A Nice Indian Boy</i> and sanaz toosi's <i>English</i> 
+         on freezing cold nights in cal's main stacks, i found myself struck. where was the place on campus 
+         for theatre like this, for people like me? when a place existed, why did it keep disappearing?
          </p>
          <p>
-         as financial director at barestage productions, i ran a financial audit uncovering systematic 
-         lack of support for productions with diverse themes (i.e., shows that center non-white 
-         or lgbtq+ characters). the rimalower prize aims to fill that gap.
+         as financial director at barestage productions, i ran an audit uncovering systematic 
+         lack of administrative support for productions with diverse themes (i.e., shows that 
+         center the global majority). the rimalower prize aims to fill that gap.
       </p>
       <p>
-         since its launch in 2026, the project has grown to include more performers, 
+         since its launch in 2025, the project has grown to include more performers, 
          artists, technicians, and administrators than i ever could have 
          foreseen—not to mention the countless audience members that have been a part of this 
          journey as well.
@@ -168,53 +169,95 @@
     </div>
     <div class="feature__photos">
       <figure class="theatre-photo">
-        <div class="theatre-photo__ph">PHOTO</div>
-        <figcaption>Caption</figcaption>
+        <img src="assets/theatre/jump/jump1.jpg" alt="JUMP, spring 2026">
       </figure>
       <figure class="theatre-photo">
-        <div class="theatre-photo__ph">PHOTO</div>
-        <figcaption>Caption</figcaption>
+        <img src="assets/theatre/jump/jump2.jpg" alt="JUMP, spring 2026">
       </figure>
       <figure class="theatre-photo">
-        <div class="theatre-photo__ph">PHOTO</div>
-        <figcaption>Caption</figcaption>
+        <img src="assets/theatre/jump/jump3.jpg" alt="JUMP, spring 2026">
       </figure>
-      <figure class="theatre-photo">
-        <div class="theatre-photo__ph">PHOTO</div>
-        <figcaption>Caption</figcaption>
-      </figure>
-      <figure class="theatre-photo">
-        <div class="theatre-photo__ph">PHOTO</div>
-        <figcaption>Caption</figcaption>
-      </figure>
+      <div class="photo-row">
+        <figure class="theatre-photo" style="--ar: 1.5">
+          <img src="assets/theatre/jump/jump4.jpg" alt="JUMP, spring 2026">
+        </figure>
+        <figure class="theatre-photo" style="--ar: 1.3333">
+          <img src="assets/theatre/jump/jump6.jpg" alt="JUMP, spring 2026">
+        </figure>
+      </div>
+      <div class="photo-row">
+        <figure class="theatre-photo" style="--ar: 0.75">
+          <img src="assets/theatre/jump/jump5.jpg" alt="JUMP, spring 2026">
+        </figure>
+        <figure class="theatre-photo" style="--ar: 0.7296">
+          <img src="assets/theatre/jump/jump7.jpeg" alt="JUMP, spring 2026">
+        </figure>
+        <figure class="theatre-photo" style="--ar: 0.7998">
+          <img src="assets/theatre/jump/jump8.jpg" alt="JUMP, spring 2026">
+        </figure>
+      </div>
+      <p class="photo-credit">photo credit: will freas</p>
     </div>
   </section>
 
   <!-- ============ PERFORMING ============ -->
-  <section class="section tab-panel performing" id="panel-performing" role="tabpanel" aria-labelledby="tab-performing" hidden>
+  <section class="section tab-panel performing" id="panel-performing" role="tabpanel" aria-labelledby="tab-performing">
 
     <div class="performing__leads">
-      <!-- CYRANO: swap each <span class="ph"> for <img src="assets/theatre/cyrano-1.jpg" alt="..."> -->
       <article class="role">
         <div class="role__text">
           <span class="feature__eyebrow">lead role · spring 2024</span>
           <h2 class="feature__title"><i>Cyrano de Bergerac</i></h2>
           <p class="feature__show">Cyrano</p>
+          <p class="feature__byline">in the press: <a href="https://www.dailycal.org/arts/theater/barestage-productions-modernized-cyrano-de-bergerac-is-beautiful-queer-spin-on-a-classic/article_8de1690a-dce6-11ee-827a-5b6f37743e9c.html">the daily californian</a></p>
         </div>
         <div class="carousel" data-carousel>
           <div class="carousel__viewport">
             <div class="carousel__track">
             <div class="carousel__slide">
-              <span class="ph">PHOTO 1</span>
-              <span class="carousel__caption">Caption: Cyrano de Bergerac, spring 2024</span>
+              <img src="assets/theatre/cyrano/cyr1.jpg" alt="Cyrano de Bergerac, spring 2024">
             </div>
             <div class="carousel__slide">
-              <span class="ph">PHOTO 2</span>
-              <span class="carousel__caption">Caption: Cyrano de Bergerac, spring 2024</span>
+              <img src="assets/theatre/cyrano/cyr2.jpg" alt="Cyrano de Bergerac, spring 2024">
             </div>
             <div class="carousel__slide">
-              <span class="ph">PHOTO 3</span>
-              <span class="carousel__caption">Caption: Cyrano de Bergerac, spring 2024</span>
+              <img src="assets/theatre/cyrano/cyr3.jpg" alt="Cyrano de Bergerac, spring 2024">
+            </div>
+            <div class="carousel__slide">
+              <img src="assets/theatre/cyrano/cyr4.jpg" alt="Cyrano de Bergerac, spring 2024">
+            </div>
+            <div class="carousel__slide">
+              <img style="object-position: top" src="assets/theatre/cyrano/cyr5.jpg" alt="Cyrano de Bergerac, spring 2024">
+            </div>
+            <div class="carousel__slide">
+              <img src="assets/theatre/cyrano/cyr6.jpg" alt="Cyrano de Bergerac, spring 2024">
+            </div>
+            <div class="carousel__slide">
+              <img src="assets/theatre/cyrano/cyr7.jpg" alt="Cyrano de Bergerac, spring 2024">
+            </div>
+            <div class="carousel__slide">
+              <img src="assets/theatre/cyrano/cyr8.jpg" alt="Cyrano de Bergerac, spring 2024">
+            </div>
+            <div class="carousel__slide">
+              <img style="object-position: top" src="assets/theatre/cyrano/cyr9.jpg" alt="Cyrano de Bergerac, spring 2024">
+            </div>
+            <div class="carousel__slide">
+              <img style="object-fit: contain; background: #000" src="assets/theatre/cyrano/cyr10.jpg" alt="Cyrano de Bergerac, spring 2024">
+            </div>
+            <div class="carousel__slide">
+              <img src="assets/theatre/cyrano/cyr11.jpg" alt="Cyrano de Bergerac, spring 2024">
+            </div>
+            <div class="carousel__slide">
+              <img src="assets/theatre/cyrano/cyr12.jpg" alt="Cyrano de Bergerac, spring 2024">
+            </div>
+            <div class="carousel__slide">
+              <img src="assets/theatre/cyrano/cyr13.jpg" alt="Cyrano de Bergerac, spring 2024">
+            </div>
+            <div class="carousel__slide">
+              <img src="assets/theatre/cyrano/cyr14.jpg" alt="Cyrano de Bergerac, spring 2024">
+            </div>
+            <div class="carousel__slide">
+              <img src="assets/theatre/cyrano/cyr15.jpg" alt="Cyrano de Bergerac, spring 2024">
             </div>
             </div>
           </div>
@@ -224,29 +267,36 @@
             <button class="carousel__btn carousel__btn--next" aria-label="Next Cyrano photo">›</button>
           </div>
         </div>
+        <p class="photo-credit">photo credit: maude gill</p>
       </article>
 
-      <!-- HAMLET: swap each <span class="ph"> for <img src="assets/theatre/hamlet-1.jpg" alt="..."> -->
       <article class="role">
         <div class="role__text">
           <span class="feature__eyebrow">supporting role · spring 2023</span>
           <h2 class="feature__title"><i>Rosencrantz and Guildenstern are Dead</i></h2>
           <p class="feature__show">Hamlet</p>
+          <p class="feature__byline">in the press: <a href="https://www.dailycal.org/archives/barestage-productions-rosencrantz-and-guildenstern-are-dead-delights-confuses-at-choral-rehearsal-hall/article_3a354b9e-c36e-5831-9016-dd350964e052.html">the daily californian</a></p>
         </div>
         <div class="carousel" data-carousel>
           <div class="carousel__viewport">
             <div class="carousel__track">
             <div class="carousel__slide">
-              <span class="ph">PHOTO 1</span>
-              <span class="carousel__caption">Caption: Rosencrantz and Guildenstern are Dead, spring 2023</span>
+              <img src="assets/theatre/rosguil/rag1.jpg" alt="Rosencrantz and Guildenstern are Dead, spring 2023">
             </div>
             <div class="carousel__slide">
-              <span class="ph">PHOTO 2</span>
-              <span class="carousel__caption">Caption: Rosencrantz and Guildenstern are Dead, spring 2023</span>
+              <img src="assets/theatre/rosguil/rag2.jpg" alt="Rosencrantz and Guildenstern are Dead, spring 2023">
             </div>
             <div class="carousel__slide">
-              <span class="ph">PHOTO 3</span>
-              <span class="carousel__caption">Caption: Rosencrantz and Guildenstern are Dead, spring 2023</span>
+              <img src="assets/theatre/rosguil/rag3.jpg" alt="Rosencrantz and Guildenstern are Dead, spring 2023">
+            </div>
+            <div class="carousel__slide">
+              <img src="assets/theatre/rosguil/rag4.jpg" alt="Rosencrantz and Guildenstern are Dead, spring 2023">
+            </div>
+            <div class="carousel__slide">
+              <img src="assets/theatre/rosguil/rag5.jpg" alt="Rosencrantz and Guildenstern are Dead, spring 2023">
+            </div>
+            <div class="carousel__slide">
+              <img src="assets/theatre/rosguil/rag6.jpg" alt="Rosencrantz and Guildenstern are Dead, spring 2023">
             </div>
             </div>
           </div>
@@ -256,6 +306,7 @@
             <button class="carousel__btn carousel__btn--next" aria-label="Next Hamlet photo">›</button>
           </div>
         </div>
+        <p class="photo-credit">photo credit: maude gill</p>
       </article>
     </div>
 
@@ -273,26 +324,20 @@
       </p>
       <p class="feature__byline">selected ensemble roles: arjuna (from the mahabharata), saul mccartney (paul mccartney parody), voice of god x2, dead guy x4, hades, the human log (rolled a lot)</p>
     </div>
-    <!-- carousel: swap each <span class="ph"> for <img src="assets/theatre/your-photo.jpg" alt="...">;
-         add or remove .carousel__slide blocks freely, the dots update themselves -->
     <div class="carousel" data-carousel>
       <div class="carousel__viewport">
         <div class="carousel__track">
           <div class="carousel__slide">
-            <span class="ph">PHOTO 1</span>
-            <span class="carousel__caption">Caption: production name, year</span>
+            <img src="assets/theatre/barepage/barp1.jpg" alt="BarePage">
           </div>
           <div class="carousel__slide">
-            <span class="ph">PHOTO 2</span>
-            <span class="carousel__caption">Caption: production name, year</span>
+            <img src="assets/theatre/barepage/barp2.png" alt="BarePage">
           </div>
           <div class="carousel__slide">
-            <span class="ph">PHOTO 3</span>
-            <span class="carousel__caption">Caption: production name, year</span>
+            <img src="assets/theatre/barepage/barp3.jpg" alt="BarePage">
           </div>
           <div class="carousel__slide">
-            <span class="ph">PHOTO 4</span>
-            <span class="carousel__caption">Caption: production name, year</span>
+            <img src="assets/theatre/barepage/barp4.jpeg" alt="BarePage">
           </div>
         </div>
       </div>
