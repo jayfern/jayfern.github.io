@@ -177,19 +177,27 @@ initCarousels();
 /* ============================================================
    HERO LEVER 
    ============================================================ */
-const LEVER_PHRASES = [
-  { text: "losing on card game bets with dall-e", hint: "tagline inspo from: the last great american dynasty, taylor swift" },
-  { text: "sleeping with the television on",                 hint: "sleeping with the television on, billy joel" },
-  { text: "i got soul but i'm not a soldier",               hint: "all these things that i've done, the killers" },
-  { text: "dynamite with a laser beam; guaranteed to blow your mind",  hint: "killer queen, queen" },
-  { text: "i got soul but i'm not a soldier",               hint: "all these things that i've done, the killers" },
-];
 
-function initLever() {
+// phrases live in data/lever.json: each entry has the tagline "text" and the gray "hint"
+// shown under the lever while that phrase is up. they show in order, then loop.
+async function initLever() {
   const lever = document.getElementById("lever");
   const target = document.getElementById("hero-swap");
   const hint = document.getElementById("lever-hint");
   if (!lever || !target) return;
+
+  let phrases;
+  try {
+    phrases = await (await fetch("data/lever.json")).json();
+  } catch (err) {
+    console.error("Lever phrases failed to load:", err);
+    return;
+  }
+  if (!phrases.length) return;
+
+  // start on the first entry, so the JSON is the only place the phrases need editing
+  target.textContent = phrases[0].text;
+  if (hint) hint.textContent = phrases[0].hint;
 
 
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -225,9 +233,9 @@ function initLever() {
     lever.classList.remove("is-pulled");
     void lever.offsetWidth; // restart the pull animation on repeat clicks
     lever.classList.add("is-pulled");
-    index = (index + 1) % LEVER_PHRASES.length;
-    rollTo(LEVER_PHRASES[index].text);
-    if (hint) hint.textContent = LEVER_PHRASES[index].hint;
+    index = (index + 1) % phrases.length;
+    rollTo(phrases[index].text);
+    if (hint) hint.textContent = phrases[index].hint;
   });
 }
 initLever();
