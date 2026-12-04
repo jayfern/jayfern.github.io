@@ -19,7 +19,7 @@
     <div>
       <h1 class="hero__title">jay fernando</h1>
       <p class="hero__deck">
-      working in policy. writing sometimes. losing on card game bets with dall-e.
+      working in policy. writing sometimes. <span class="hero__swap" id="hero-swap" aria-live="polite">losing on card game bets with dali</span>.
       </p>
       <div class="hero__meta">
         <span> thanks for stopping by my page! </span>
@@ -36,7 +36,21 @@
             <path d="M6.94 5a2 2 0 11-4-.002 2 2 0 014 .002zM7 8.48H3V21h4V8.48zM13.5 8.48H9.75V21h3.75v-6.36c0-1.68.32-3.3 2.4-3.3 2.05 0 2.08 1.92 2.08 3.4V21H22v-7.02c0-3.47-.75-6.14-4.8-6.14-1.94 0-3.24 1.07-3.77 2.08h-.05V8.48h.12z"/>
           </svg>
         </a>
+        <button class="lever" id="lever" type="button" aria-label="Pull the lever to change the tagline" aria-describedby="lever-hint">
+        <svg viewBox="0 0 60 80" aria-hidden="true">
+          <!-- side view: the machine's side panel, with the arm on a hub at its edge -->
+          <path d="M18 6 h8 a8 8 0 0 1 8 8 v56 a4 4 0 0 1 -4 4 h-12 z" class="lever__base"/>
+          <g class="lever__arm">
+            <rect x="27.5" y="12" width="5" height="50" rx="2.5" class="lever__stick"/>
+            <circle cx="30" cy="11" r="8" class="lever__knob"/>
+            <circle cx="27.5" cy="8.5" r="2.2" class="lever__shine"/>
+          </g>
+          <circle cx="30" cy="62" r="6" class="lever__hub"/>
+          <circle cx="30" cy="62" r="2" class="lever__pivot"/>
+        </svg>
+      </button>
       </div>
+      <p class="lever__hint" id="lever-hint">tagline inspo from: the last great american dynasty - taylor swift</p>
     </div>
       <img class="hero-photo" 
       src="assets/Jay_Headshot_Clean.png" alt="Jay Fernando, smiling.">
@@ -84,7 +98,7 @@
   </section>
 
   <footer class="site-footer">
-    <p>© <span id="year"></span> jay fernando. tagline inspo from the last great american dynasty - taylor swift.</p>
+    <p>© <span id="year"></span> jay fernando.</p>
   </footer>
 </main>
 

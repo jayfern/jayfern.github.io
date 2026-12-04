@@ -747,7 +747,7 @@ p a:hover { color: var(--accent); text-decoration-color: currentColor; }
 /* ============================================================
    HERO SOCIAL ICONS
    ============================================================ */
-.hero__social { display: flex; gap: 0.9rem; margin-top: 1.5rem; }
+.hero__social { display: flex; align-items: center; gap: 0.9rem; margin-top: 1.5rem; }
 .hero__social a {
   display: flex;
   align-items: center;
@@ -760,6 +760,69 @@ p a:hover { color: var(--accent); text-decoration-color: currentColor; }
 }
 .hero__social a:hover { border-color: var(--marquee-lt); color: var(--marquee-lt); transform: translateY(-2px); }
 .hero__social svg { width: 18px; height: 18px; }
+
+/* ============================================================
+   HERO LEVER - pull it to swap the tagline phrase
+   ============================================================ */
+.lever__hint {
+  margin: 0.9rem 0 0; /* room for the knob when the lever swings down */
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--muted);
+  opacity: 0;
+  transform: translateY(-3px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.hero__social:has(.lever:hover) + .lever__hint,
+.hero__social:has(.lever:focus-visible) + .lever__hint,
+.lever__hint.is-shown { opacity: 1; transform: none; }
+
+.lever {
+  display: block;
+  padding: 0;
+  width: 34px; height: 45px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.lever svg { width: 100%; height: 100%; overflow: visible; }
+.lever__arm { transform-origin: 30px 62px; transform: rotate(25deg); transition: transform 0.2s ease; } /* resting tilted back */
+.lever__stick { fill: var(--brass-lt); stroke: var(--brass); stroke-width: 1.5; }
+.lever__knob  { fill: var(--marquee-lt); stroke: var(--marquee); stroke-width: 2; }
+.lever__shine { fill: var(--paper); opacity: 0.7; }
+.lever__base  { fill: var(--sage-lt); stroke: var(--sage); stroke-width: 2; }
+.lever__hub   { fill: var(--sage); }
+.lever__pivot { fill: var(--brass-lt); }
+.lever:hover .lever__arm { animation: lever-wiggle 1.2s ease-in-out; }
+.lever:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
+.lever.is-pulled .lever__arm { animation: lever-pull 1.8s cubic-bezier(.45,.05,.35,1.2); }
+
+@keyframes lever-wiggle {
+  0%, 100% { transform: rotate(25deg); }
+  30% { transform: rotate(33deg); }
+  65% { transform: rotate(20deg); }
+}
+@keyframes lever-pull {
+  0%   { transform: rotate(25deg); }
+  35%  { transform: rotate(100deg); } /* swung forward and down, side-on */
+  100% { transform: rotate(25deg); }
+}
+
+/* the swappable tagline phrase: a little window the phrases roll through */
+.hero__swap {
+  display: inline-block;
+  position: relative;
+  vertical-align: bottom;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.hero__swap-line { display: block; }
+.hero__swap-line--out { position: absolute; top: 0; left: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lever:hover .lever__arm,
+  .lever.is-pulled .lever__arm { animation: none; }
+}
 
 /* ============================================================
    MOBILE NAV
