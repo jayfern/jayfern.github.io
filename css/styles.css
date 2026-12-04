@@ -530,7 +530,10 @@ body.page-technical,
 .project-card .tag-list { margin: 0; }
 .project-card > :not(h3) { padding-left: 1.5rem; } /* everything under the title sits indented */
 .project-card__links { margin-top: 0.2rem; }
-.project-card__links a { font-size: 0.85rem; font-style: italic; color: var(--accent); }
+.project-card__links a {
+  font-size: 0.85rem; font-style: italic; color: var(--accent);
+  text-decoration: underline; text-underline-offset: 3px;
+}
 .project-card__links a:hover { color: var(--ink); }
 
 
