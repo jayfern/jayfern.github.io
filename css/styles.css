@@ -769,13 +769,7 @@ p a:hover { color: var(--accent); text-decoration-color: currentColor; }
   font-size: 0.8rem;
   font-style: italic;
   color: var(--muted);
-  opacity: 0;
-  transform: translateY(-3px);
-  transition: opacity 0.2s ease, transform 0.2s ease;
 }
-.hero__social:has(.lever:hover) + .lever__hint,
-.hero__social:has(.lever:focus-visible) + .lever__hint,
-.lever__hint.is-shown { opacity: 1; transform: none; }
 
 .lever {
   display: block;

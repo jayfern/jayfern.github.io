@@ -191,9 +191,6 @@ function initLever() {
   const hint = document.getElementById("lever-hint");
   if (!lever || !target) return;
 
-  // once the hint has been revealed (hover, keyboard focus, or a tap), it stays visible
-  const revealHint = () => hint && hint.classList.add("is-shown");
-  ["mouseenter", "focus", "click"].forEach((ev) => lever.addEventListener(ev, revealHint));
 
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let index = 0;
