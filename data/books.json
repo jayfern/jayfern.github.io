@@ -1,9 +1,18 @@
 {
   "shelf": [
     {
+      "title": "Starship Troopers",
+      "author": "Robert A. Heinlein",
+      "review": "so this is like actually fascist propaganda. BAD."
+    },
+    {
+      "title": "The Hacking for Defense Manual: Solving National Security Problems with the Lean Methodology",
+      "author": "Jeff Decker",
+      "review": "fascinating insight into the minds of business majors. obligatory note that this was class material but i feel like i got the wrong things from it. it's made me really great at understanding linkedin posts."
+    },
+    {
       "title": "Ulysses",
       "author": "James Joyce",
-      "current": true,
       "review": "started this as light ireland pre-reading. famous last words. maybe the point is to make you feel like odysseus reading it. confused. lost. scared. it got cool after I pulled up the gilbert schema though."
     },
     {
@@ -29,7 +38,17 @@
     {
       "title": "The God of Small Things",
       "author": "Arundhati Roy",
-      "review": "the way the narrative spirals around a central event is so beautiful. i almost don't have words. it cascades."
+      "review": "the way the narrative spirals around a central event is so beautiful. i almost don't have words. it cascades. i've been trying to read more south asian diaspora fiction since i've really loved the unique way it touches my heart and personal experiences. i think in that way the cultural claws of the book just cut so deeply."
+    },
+    {
+      "title": "The Virgin Suicides",
+      "author": "Jeffrey Eugenides",
+      "review": "it's a really clever way of looking through the veil of misogyny to see these entrapped girls. i like how it muscles the narrative perspective of the boys into this gauzy, memory-filled thing. i think the dreamlike quality was a bit too creative writing MFA for me, but i'm glad i read it."
+    },
+    {
+      "title": "Catch-22",
+      "author": "Joseph Heller",
+      "review": "i started this way earlier in the year (right after starship troopers) and just went back to finish it. updates to come."
     }
   ],
   "albums": [
@@ -67,6 +86,16 @@
       "title": "The Stranger",
       "artist": "Billy Joel",
       "review": "this one's always on rotation. not a new album but felt it deserved an honorable mention for how many replays it's getting from me. anthony's song? well you see, he wrote that for me."
+    },
+    {
+      "title": "The Girl of Your Dreams",
+      "artist": "Ashe",
+      "review": "ok jazz era! for stop the wedding alone honestly this deserves its flowers. there's some production errors that i think could be cleaned up or deserve some editing (swan lake is almost there, but it seemed more fun to make than to hear), but overall great album. not sure if it achieved the same longevity in my rotation, but i think it's good nonetheless."
+    },
+    {
+      "title": "Born in the U.S.A.",
+      "artist": "Bruce Springsteen",
+      "review": "road trip classic! played it driving through the desert on the way home from visiting my boy. kind of unmatched experience to have this play while whizzing by joshua trees at sunset. at a reasonable speed, of course."
     }
   ],
   "shows": [
@@ -88,7 +117,7 @@
     {
       "title": "Severance, S1-2",
       "creator": "Ben Stiller",
-      "review": "got the whole family bandwagoning on this one. will update when complete."
+      "review": "got the whole family bandwagoning on this one. i feel a strong affection for you helly r. you are kind of like chuuya bungostraydogs to me."
     },
     {
       "title": "The Rings of Power, S3",
@@ -100,7 +129,7 @@
     {
       "title": "Banshees of Inisherin",
       "director": "Martin McDonagh",
-      "review": "airplane movie heading into dublin! the cinematography captures the landscape so perfectly."
+      "review": "airplane movie heading into dublin! the cinematography captures the feeling of the landscape so perfectly. i've been really enjoying saying the characters' names to myself. it's a very musical film, somehow."
     },
     {
       "title": "Animals",
@@ -110,12 +139,12 @@
     {
       "title": "Jailer 2",
       "director": "Nelson Dilipkumar",
-      "review": "hukum. my mom pulled out a murrukku bag halfway in. masala film to the max and the hrithik roshan cameo was everything to me."
+      "review": "my mom pulled out a murrukku bag halfway in. masala film to the max and the hrithik roshan cameo was everything to me. hukum."
     },
     {
       "title": "You Can See Everything",
       "director": "Nathan Fielder, Lance Oppenheim",
-      "review": "YOOOOOOOOOOOOOO. um yeah it was okay... brilliantly woven. getting a jump on watching next year's oscar nominees, i guess!"
+      "review": "YOOOOOOOOOOOOOO. um yeah it was okay... brilliantly woven. getting a jump on watching the oscar nominees, i guess!"
     },
     {
       "title": "Wildwood",
@@ -125,7 +154,12 @@
     {
       "title": "Dorothy",
       "director": "Karthik Subburaj",
-      "review": "i liked that it was so unapologetic. the cinematography is vibrant and there's such a strong sense of grit balanced with softness. i loved it."
+      "review": "it was so unapologetic. the cinematography is just so vibrant and there's such a strong sense of grit balanced with softness. i loved it to the point i almost don't want to talk about it with anyone else."
+    },
+    {
+      "title": "Sunrise on the Reaping",
+      "director": "Francis Lawrence",
+      "review": "pretty good? cgi bunny a little rough tbh. whoever adapted the screenplay did a markedly bad job of taking on suzanne collins' pointed subtlety. mckenna grace was the standout. agreed with everyone who said the violence should be heavier; felt kind of sanitized. bad wigs in the final scene aside, i did leave thinking about getting a mockingjay tattoo. so there's that."
     }
   ]
 }

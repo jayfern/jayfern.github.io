@@ -3,10 +3,11 @@ const ROOM_BACKGROUND = "";
 
 // Each section reads one array from data/books.json. "shelf" stays the key for books.
 // type picks the look (book spine, front-facing CD on a stand, DVD case); perRow is how many fit on one shelf.
+// The bookcase is sized to the albums: if you change their perRow, change --across in .bookcase (styles.css) too.
 const SHELF_SECTIONS = [
-  { key: "shelf",  label: "Books",  eyebrow: "Book",  type: "book",  perRow: 18, now: "Currently reading" },
-  { key: "albums", label: "Albums", eyebrow: "Album", type: "cd",    perRow: 6,  now: "Currently listening to" },
-  { key: "shows",  label: "Shows",  eyebrow: "Show",  type: "show",  perRow: 22, now: "Currently watching" },
+  { key: "shelf",  label: "Books",  eyebrow: "Book",  type: "book",  perRow: 12, now: "Currently reading" },
+  { key: "albums", label: "Albums", eyebrow: "Album", type: "cd",    perRow: 4,  now: "Currently listening to" },
+  { key: "shows",  label: "Shows",  eyebrow: "Show",  type: "show",  perRow: 18, now: "Currently watching" },
   { key: "movies", label: "Movies", eyebrow: "Movie", type: "movie", perRow: 22, now: "Currently watching" },
 ];
 
@@ -211,7 +212,7 @@ async function renderBookshelf() {
           const shelfEl = row.querySelector(".shelf");
           const rowItems = items.slice(i, i + section.perRow);
           shelfEl.classList.add(`shelf--${section.type}`);
-          shelfEl.style.setProperty("--n", rowItems.length); // CD cases size themselves to fit the row
+          shelfEl.style.setProperty("--n", section.perRow); // CD cases size themselves so a full row fits
           let prevColor = null;
           rowItems.forEach((item) => {
             prevColor = pickColor(item, prevColor);

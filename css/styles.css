@@ -314,7 +314,7 @@ body.page-reading { background: var(--pale-pink); }
   height: calc(100vh - var(--header-h));
   padding: var(--top-space) 1.5rem var(--pad-b);
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(260px, 1fr);
+  grid-template-columns: auto minmax(260px, 1fr); /* bookcase sets its own width */
   gap: 1.5rem;
   align-items: end;
   background: var(--room-bg, none) center bottom / cover no-repeat, var(--pale-pink);
@@ -325,6 +325,11 @@ body.page-reading { background: var(--pale-pink); }
   --board: 8px;
   --avail: calc(100vh - var(--header-h) - var(--top-space) - var(--pad-b) - 20px);
   --row-h: calc((var(--avail) - var(--rows, 5) * var(--board)) / var(--rows, 5));
+  /* just wide enough for --across album cases (with stands and gaps) plus the shelf and frame padding */
+  --across: 4;
+  box-sizing: border-box;
+  width: calc(var(--across) * (var(--row-h) * .66 * 1.136 + 8px) + (var(--across) - 1) * 14px + 40px);
+  max-width: 100%;
   min-width: 0;
   padding: 10px;
   background: var(--wood);
@@ -376,7 +381,7 @@ body.page-reading { background: var(--pale-pink); }
 .shelf--cd {
   container-type: inline-size;
   --gap: 14px;
-  --case-h: min(calc(var(--row-h) * .66), calc(((100cqw - 20px - (var(--n, 5) - 1) * var(--gap)) / var(--n, 5) - 8px) / 1.136));
+  --case-h: min(calc(var(--row-h) * .66), calc(((100cqw - (var(--n, 5) - 1) * var(--gap)) / var(--n, 5) - 8px) / 1.136));
   gap: var(--gap);
   padding: 0 10px;
 }
