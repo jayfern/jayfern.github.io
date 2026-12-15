@@ -21,40 +21,53 @@
       <p class="hero__deck">
       working in policy. writing sometimes. <span class="hero__swap" id="hero-swap" aria-live="polite">losing on card game bets with dall-e</span>
       </p>
-      <div class="hero__meta">
-        <span> thanks for stopping by my page! </span>
-      </div>
-      <div class="hero__social">
-        <a href="mailto:blue.jayfernando@gmail.com" aria-label="Email">
-          <svg viewBox="0 0 24 24" fill="none" stroke = "currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2.5" y="4.5" width="19" height="15" rx="2"/>
-            <path d="M2.5 6.5l9.5 7 9.5-7"/>
+      <div class="hero__controls">
+        <!-- pull the handle (or click anywhere on it) to spin the reels and swap the tagline -->
+        <button class="lever slot" id="lever" type="button" aria-label="Pull the slot machine's handle to change the tagline" aria-describedby="lever-hint">
+          <svg viewBox="0 0 100 90" aria-hidden="true">
+            <defs><clipPath id="slot-window"><rect x="19" y="37" width="54" height="22"/></clipPath></defs>
+            <path d="M13 28C13 16 28 10 46 10C64 10 79 16 79 28" class="slot__iron"/>
+            <path d="M46 10V4M44.4 6.4L46 1.5L47.6 6.4L46 5.4Z" class="slot__gold"/>
+            <path d="M46 10C41 6 35 7 35.5 10.5C36 13 39 12.5 38.6 10.8M46 10C51 6 57 7 56.5 10.5C56 13 53 12.5 53.4 10.8M13 28C8 28 6 23 9.5 22C11.5 21.5 12 24 10.6 24.3M79 28C84 28 86 23 82.5 22C80.5 21.5 80 24 81.4 24.3" class="slot__scroll"/>
+            <rect x="11" y="28" width="70" height="50" rx="3" class="slot__cabinet"/>
+            <rect x="19" y="37" width="54" height="22" class="slot__glass-white"/>
+            <g clip-path="url(#slot-window)"><g transform="translate(28 48)"><g class="slot__strip" style="--spin: 1s"><g transform="translate(0 0)"><g class="slot__sym"><path d="M-5 4C-5.4 -4 5.4 -4 5 4L6 6.6L2.6 5.2L0 6.8L-2.6 5.2L-6 6.6Z" class="slot__glass-white"/><path d="M-2.8 -1.6Q0 -5 2.8 -1.6Z" class="slot__gold"/><path d="M0 -4.1V-8" class="slot__leadline"/></g></g><g transform="translate(0 24)"><g class="slot__sym"><path d="M0 8C-6 3 -5 -5 0 -9C5 -5 6 3 0 8Z" class="slot__green"/><path d="M0 8C-6 3 -5 -5 0 -9Q-1 0 0 8Z" class="slot__green-lt"/></g></g><g transform="translate(0 48)"><g class="slot__sym"><circle r="6" class="slot__gold"/><path d="M0 2.6C-2.6 2.6 -2.6 -2 0 -2C2 -2 2 0.8 0.2 0.8" class="slot__leadline"/></g></g><g transform="translate(0 72)"><g class="slot__sym"><path d="M-5 4C-5.4 -4 5.4 -4 5 4L6 6.6L2.6 5.2L0 6.8L-2.6 5.2L-6 6.6Z" class="slot__glass-white"/><path d="M-2.8 -1.6Q0 -5 2.8 -1.6Z" class="slot__gold"/><path d="M0 -4.1V-8" class="slot__leadline"/></g></g><g transform="translate(0 96)"><g class="slot__sym"><path d="M0 8C-6 3 -5 -5 0 -9C5 -5 6 3 0 8Z" class="slot__green"/><path d="M0 8C-6 3 -5 -5 0 -9Q-1 0 0 8Z" class="slot__green-lt"/></g></g><g transform="translate(0 120)"><g class="slot__sym"><circle r="6" class="slot__gold"/><path d="M0 2.6C-2.6 2.6 -2.6 -2 0 -2C2 -2 2 0.8 0.2 0.8" class="slot__leadline"/></g></g><g transform="translate(0 144)"><g class="slot__sym"><path d="M-5 4C-5.4 -4 5.4 -4 5 4L6 6.6L2.6 5.2L0 6.8L-2.6 5.2L-6 6.6Z" class="slot__glass-white"/><path d="M-2.8 -1.6Q0 -5 2.8 -1.6Z" class="slot__gold"/><path d="M0 -4.1V-8" class="slot__leadline"/></g></g><g transform="translate(0 168)"><g class="slot__sym"><path d="M0 8C-6 3 -5 -5 0 -9C5 -5 6 3 0 8Z" class="slot__green"/><path d="M0 8C-6 3 -5 -5 0 -9Q-1 0 0 8Z" class="slot__green-lt"/></g></g><g transform="translate(0 192)"><g class="slot__sym"><circle r="6" class="slot__gold"/><path d="M0 2.6C-2.6 2.6 -2.6 -2 0 -2C2 -2 2 0.8 0.2 0.8" class="slot__leadline"/></g></g></g></g></g><g clip-path="url(#slot-window)"><g transform="translate(46 48)"><g class="slot__strip" style="--spin: 1.25s"><g transform="translate(0 0)"><g class="slot__sym"><path d="M0 8C-6 3 -5 -5 0 -9C5 -5 6 3 0 8Z" class="slot__green"/><path d="M0 8C-6 3 -5 -5 0 -9Q-1 0 0 8Z" class="slot__green-lt"/></g></g><g transform="translate(0 24)"><g class="slot__sym"><circle r="6" class="slot__gold"/><path d="M0 2.6C-2.6 2.6 -2.6 -2 0 -2C2 -2 2 0.8 0.2 0.8" class="slot__leadline"/></g></g><g transform="translate(0 48)"><g class="slot__sym"><path d="M-5 4C-5.4 -4 5.4 -4 5 4L6 6.6L2.6 5.2L0 6.8L-2.6 5.2L-6 6.6Z" class="slot__glass-white"/><path d="M-2.8 -1.6Q0 -5 2.8 -1.6Z" class="slot__gold"/><path d="M0 -4.1V-8" class="slot__leadline"/></g></g><g transform="translate(0 72)"><g class="slot__sym"><path d="M0 8C-6 3 -5 -5 0 -9C5 -5 6 3 0 8Z" class="slot__green"/><path d="M0 8C-6 3 -5 -5 0 -9Q-1 0 0 8Z" class="slot__green-lt"/></g></g><g transform="translate(0 96)"><g class="slot__sym"><circle r="6" class="slot__gold"/><path d="M0 2.6C-2.6 2.6 -2.6 -2 0 -2C2 -2 2 0.8 0.2 0.8" class="slot__leadline"/></g></g><g transform="translate(0 120)"><g class="slot__sym"><path d="M-5 4C-5.4 -4 5.4 -4 5 4L6 6.6L2.6 5.2L0 6.8L-2.6 5.2L-6 6.6Z" class="slot__glass-white"/><path d="M-2.8 -1.6Q0 -5 2.8 -1.6Z" class="slot__gold"/><path d="M0 -4.1V-8" class="slot__leadline"/></g></g><g transform="translate(0 144)"><g class="slot__sym"><path d="M0 8C-6 3 -5 -5 0 -9C5 -5 6 3 0 8Z" class="slot__green"/><path d="M0 8C-6 3 -5 -5 0 -9Q-1 0 0 8Z" class="slot__green-lt"/></g></g><g transform="translate(0 168)"><g class="slot__sym"><circle r="6" class="slot__gold"/><path d="M0 2.6C-2.6 2.6 -2.6 -2 0 -2C2 -2 2 0.8 0.2 0.8" class="slot__leadline"/></g></g><g transform="translate(0 192)"><g class="slot__sym"><path d="M-5 4C-5.4 -4 5.4 -4 5 4L6 6.6L2.6 5.2L0 6.8L-2.6 5.2L-6 6.6Z" class="slot__glass-white"/><path d="M-2.8 -1.6Q0 -5 2.8 -1.6Z" class="slot__gold"/><path d="M0 -4.1V-8" class="slot__leadline"/></g></g></g></g></g><g clip-path="url(#slot-window)"><g transform="translate(64 48)"><g class="slot__strip" style="--spin: 1.5s"><g transform="translate(0 0)"><g class="slot__sym"><circle r="6" class="slot__gold"/><path d="M0 2.6C-2.6 2.6 -2.6 -2 0 -2C2 -2 2 0.8 0.2 0.8" class="slot__leadline"/></g></g><g transform="translate(0 24)"><g class="slot__sym"><path d="M-5 4C-5.4 -4 5.4 -4 5 4L6 6.6L2.6 5.2L0 6.8L-2.6 5.2L-6 6.6Z" class="slot__glass-white"/><path d="M-2.8 -1.6Q0 -5 2.8 -1.6Z" class="slot__gold"/><path d="M0 -4.1V-8" class="slot__leadline"/></g></g><g transform="translate(0 48)"><g class="slot__sym"><path d="M0 8C-6 3 -5 -5 0 -9C5 -5 6 3 0 8Z" class="slot__green"/><path d="M0 8C-6 3 -5 -5 0 -9Q-1 0 0 8Z" class="slot__green-lt"/></g></g><g transform="translate(0 72)"><g class="slot__sym"><circle r="6" class="slot__gold"/><path d="M0 2.6C-2.6 2.6 -2.6 -2 0 -2C2 -2 2 0.8 0.2 0.8" class="slot__leadline"/></g></g><g transform="translate(0 96)"><g class="slot__sym"><path d="M-5 4C-5.4 -4 5.4 -4 5 4L6 6.6L2.6 5.2L0 6.8L-2.6 5.2L-6 6.6Z" class="slot__glass-white"/><path d="M-2.8 -1.6Q0 -5 2.8 -1.6Z" class="slot__gold"/><path d="M0 -4.1V-8" class="slot__leadline"/></g></g><g transform="translate(0 120)"><g class="slot__sym"><path d="M0 8C-6 3 -5 -5 0 -9C5 -5 6 3 0 8Z" class="slot__green"/><path d="M0 8C-6 3 -5 -5 0 -9Q-1 0 0 8Z" class="slot__green-lt"/></g></g><g transform="translate(0 144)"><g class="slot__sym"><circle r="6" class="slot__gold"/><path d="M0 2.6C-2.6 2.6 -2.6 -2 0 -2C2 -2 2 0.8 0.2 0.8" class="slot__leadline"/></g></g><g transform="translate(0 168)"><g class="slot__sym"><path d="M-5 4C-5.4 -4 5.4 -4 5 4L6 6.6L2.6 5.2L0 6.8L-2.6 5.2L-6 6.6Z" class="slot__glass-white"/><path d="M-2.8 -1.6Q0 -5 2.8 -1.6Z" class="slot__gold"/><path d="M0 -4.1V-8" class="slot__leadline"/></g></g><g transform="translate(0 192)"><g class="slot__sym"><path d="M0 8C-6 3 -5 -5 0 -9C5 -5 6 3 0 8Z" class="slot__green"/><path d="M0 8C-6 3 -5 -5 0 -9Q-1 0 0 8Z" class="slot__green-lt"/></g></g></g></g></g>
+            <path d="M37 37V59M55 37V59" class="slot__lead"/>
+            <rect x="19" y="37" width="54" height="22" class="slot__window"/>
+            <path d="M16 45.5L19 48L16 50.5ZM76 45.5L73 48L76 50.5Z" class="slot__gold"/>
+            <path d="M36 66H56V70.5A2 2 0 0 1 54 72.5H38A2 2 0 0 1 36 70.5Z" class="slot__tray"/><path d="M38 66V64.6H54V66" class="slot__scroll-gold"/>
+            <path d="M15 78C13 84 18 86 19 82.5M77 78C79 84 74 86 73 82.5" class="slot__scroll"/>
+            <g class="slot__arm">
+              <rect x="91.6" y="34" width="2.8" height="30" rx="1.4" class="slot__stick"/>
+              <path d="M91.6 40l2.8-1.8M91.6 46l2.8-1.8M91.6 52l2.8-1.8M91.6 58l2.8-1.8" class="slot__twist"/>
+              <circle cx="93" cy="29.5" r="5" class="slot__knob"/>
+              <path d="M89 26.5A5 5 0 0 1 97 26.5Z" class="slot__gold"/>
+            </g>
+            <path d="M81 60H90" class="slot__iron"/>
+            <circle cx="93" cy="62" r="3.4" class="slot__hub"/>
+            <circle cx="93" cy="62" r="1.2" class="slot__pivot"/>
           </svg>
-        </a>
-        <a href="https://www.linkedin.com/in/jayfern" target="_blank" rel="noopener" aria-label="LinkedIn">
-          <svg viewBox="0 0 24 24" fill = "currentColor">
-            <path d="M6.94 5a2 2 0 11-4-.002 2 2 0 014 .002zM7 8.48H3V21h4V8.48zM13.5 8.48H9.75V21h3.75v-6.36c0-1.68.32-3.3 2.4-3.3 2.05 0 2.08 1.92 2.08 3.4V21H22v-7.02c0-3.47-.75-6.14-4.8-6.14-1.94 0-3.24 1.07-3.77 2.08h-.05V8.48h.12z"/>
-          </svg>
-        </a>
-        <button class="lever" id="lever" type="button" aria-label="Pull the lever to change the tagline" aria-describedby="lever-hint">
-        <svg viewBox="0 0 60 80" aria-hidden="true">
-          <path d="M18 6 h8 a8 8 0 0 1 8 8 v56 a4 4 0 0 1 -4 4 h-12 z" class="lever__base"/>
-          <g class="lever__arm">
-            <rect x="27.5" y="12" width="5" height="50" rx="2.5" class="lever__stick"/>
-            <circle cx="30" cy="11" r="8" class="lever__knob"/>
-            <circle cx="27.5" cy="8.5" r="2.2" class="lever__shine"/>
-          </g>
-          <circle cx="30" cy="62" r="6" class="lever__hub"/>
-          <circle cx="30" cy="62" r="2" class="lever__pivot"/>
-        </svg>
-      </button>
+        </button>
+        <div class="hero__social">
+          <a href="mailto:blue.jayfernando@gmail.com" aria-label="Email">
+            <svg viewBox="0 0 24 24" fill="none" stroke = "currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2.5" y="4.5" width="19" height="15" rx="2"/>
+              <path d="M2.5 6.5l9.5 7 9.5-7"/>
+            </svg>
+          </a>
+          <a href="https://www.linkedin.com/in/jayfern" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill = "currentColor">
+              <path d="M6.94 5a2 2 0 11-4-.002 2 2 0 014 .002zM7 8.48H3V21h4V8.48zM13.5 8.48H9.75V21h3.75v-6.36c0-1.68.32-3.3 2.4-3.3 2.05 0 2.08 1.92 2.08 3.4V21H22v-7.02c0-3.47-.75-6.14-4.8-6.14-1.94 0-3.24 1.07-3.77 2.08h-.05V8.48h.12z"/>
+            </svg>
+          </a>
+        </div>
       </div>
       <p class="lever__hint" id="lever-hint">tagline inspo from: the last great american dynasty, taylor swift</p>
     </div>
       <img class="hero-photo" 
       src="assets/Jay_Headshot_Clean.png" alt="Jay Fernando, smiling.">
   </header>
-  <section class= "section">
+  <section class= "section" id="about">
     <div class = "section__head">
       <h2>about</h2>
     </div>
@@ -68,7 +81,7 @@
           hi! i'm jay, an interdisciplinary policy analyst from sunny southern california. 
           i'm interested in national security, public policy, and regulating emerging technologies. 
           in particular, i'm curious about how advances in ai and machine learning affect 
-          defense accountability, lethal autonomous weapons, and govtech partnerships.
+          defense accountability, lethal autonomous weapons, and military-Silicon Valley partnerships.
         </p>
         <p>
           i graduated from uc berkeley in 2026 with dual B.A.s in statistics and political economy 

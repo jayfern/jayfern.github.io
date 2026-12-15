@@ -27,6 +27,13 @@
   --pale-purple: #F7EEF1; /* theatre background */
   --pale-pink:   #F8ECEE; /* shelf background */
 
+  /* wrought iron and stained glass: the home page slot machine and vine */
+  --iron:     #1d1d1b;
+  --gold:     #c9a447;
+  --glass:    #f6f3ea;
+  --green:    #4e7d4f;
+  --green-lt: #78a868;
+
   --accent: var(--marquee); 
   --accent-lt: var(--marquee-lt);
 
@@ -200,20 +207,15 @@ main { margin-left: var(--nav-w); }
   overflow: hidden;
 }
 .hero__title { 
-  font-size: clamp(2.8rem, 7vw, 5.2rem); 
+  font-size: clamp(3.4rem, 9vw, 6.6rem); 
   line-height: 0.98; margin: 0.4em 0 0.35em; 
   color: var(--nav)}
 .hero__deck { 
-  font-size: 1.15rem; 
+  font-size: 1.45rem; 
   max-width: 46ch; 
-  color: var(--sage-lt); }
-.hero__meta {
-  font-family: var(--font-mono);
-  font-size: 1rem;
-  color: var(--marquee);
-  letter-spacing: 0.04em;
-  margin-top: 1.5rem;
-}
+  color: #5e7148; } /* a little darker than --sage-lt */
+/* slot machine with the social icons stacked beside it */
+.hero__controls { display: flex; align-items: center; gap: 3rem; margin-top: 1.5rem; }
 .hero-photo {
   align-self: stretch; 
   width: 50%;
@@ -223,7 +225,6 @@ main { margin-left: var(--nav-w); }
   border-radius: 0;
   min-height: 100vh
 }
-.hero__meta .divider { opacity: 0.4; margin: 0 0.5em; }
 
 /* ============================================================
    SECTION SHELL
@@ -232,6 +233,28 @@ main { margin-left: var(--nav-w); }
 .section + .section { border-top: 1px solid var(--line); }
 .section__head { margin-bottom: 1.25rem; color: var(--marquee)}
 .section__head h2 { font-size: clamp(4rem, 4vw, 2.4rem); line-height: 1.05; margin: 0.1em 0 0.2em; }
+
+/* click "jay fernando" or "about": a quick neon flash. A glowing copy of the word lights up just behind it,
+   soft-edged like rounded glass tubing bent along each letter, holds a moment, and fades. The words
+   themselves stay as they are on top. js copies each word into data-tube for the copy */
+.hero__title { --glow: var(--forest-lt); --tube: var(--forest); }
+.section__head h2 { --glow: var(--marquee-lt); --tube: #b0405f; }
+.hero__title, .section__head h2 { position: relative; isolation: isolate; }
+.hero__title::before, .section__head h2::before {
+  content: attr(data-tube);
+  position: absolute; inset: 0; z-index: -1;
+  color: #fffdf6;
+  text-shadow: 0 0 .03em #fff, 0 0 .07em var(--tube), 0 0 .18em var(--tube), 0 0 .45em var(--glow), 0 0 1em var(--glow);
+  filter: blur(.6px); /* rounds the tube's edges */
+  transform: translate(.04em, .04em);
+  opacity: 0;
+  pointer-events: none;
+}
+.is-glowing::before { animation: neon-tube 1s ease-out; }
+@keyframes neon-tube {
+  10%, 35% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .is-glowing { animation: none; } }
 .section__sub { margin-bottom: 0; }
 
 /* ============================================================
@@ -320,36 +343,60 @@ body.page-reading { background: var(--pale-pink); }
   background: var(--room-bg, none) center bottom / cover no-repeat, var(--pale-pink);
 }
 
-/* one stacked bookcase: shelf height = leftover screen height / number of rows (set by the script) */
+/* one stacked bookcase that fills the screen height. The script sets --rows (all rows) and
+   --album-rows. Album rows are --album-scale times as tall as the others. */
 .bookcase {
   --board: 8px;
+  --album-scale: .65;
   --avail: calc(100vh - var(--header-h) - var(--top-space) - var(--pad-b) - 20px);
-  --row-h: calc((var(--avail) - var(--rows, 5) * var(--board)) / var(--rows, 5));
-  /* just wide enough for --across album cases (with stands and gaps) plus the shelf and frame padding */
+  --row-h: calc((var(--avail) - var(--rows, 5) * var(--board)) / (var(--rows, 5) - var(--album-rows, 0) * (1 - var(--album-scale))));
+  --album-row-h: calc(var(--row-h) * var(--album-scale));
+  /* just wide enough for --across album cases (with stands and gaps) plus the shelf and frame padding,
+     but at least 400px, which fits 9 shows and 9 movies side by side */
   --across: 4;
   box-sizing: border-box;
-  width: calc(var(--across) * (var(--row-h) * .66 * 1.136 + 8px) + (var(--across) - 1) * 14px + 40px);
+  width: max(400px, calc(var(--across) * (var(--album-row-h) * .66 * 1.136 + 8px) + (var(--across) - 1) * 14px + 40px));
   max-width: 100%;
   min-width: 0;
   padding: 10px;
   background: var(--wood);
   border-radius: var(--radius) var(--radius) 0 0;
 }
-.shelf-row { position: relative; }
+/* a shelf of the bookcase; when it holds more than one section they sit side by side, split by an upright */
+.shelf-row { display: flex; gap: 6px; }
+.shelf-section { position: relative; flex: 1 1 0; min-width: 0; }
 .shelf {
   height: var(--row-h);
+  background: var(--back);
+  overflow: hidden;
+}
+.shelf .carousel__track { height: 100%; }
+/* one page of items; a shelf with more than perRow items has several, paged with the arrows */
+.shelf__page {
+  flex: 0 0 100%;
+  box-sizing: border-box;
   display: flex;
   align-items: flex-end;
   gap: 2px;
   padding: 0 8px;
-  background: var(--back);
-  overflow: hidden;
 }
 .shelf__board { height: var(--board); background: var(--wood-lt); }
-.shelf-row__label {
-  position: absolute; top: 3px; left: 10px; z-index: 1; margin: 0;
-  font: italic 10px/1 var(--font-body); color: var(--brass-lt); pointer-events: none;
+/* paging arrows sit over the ends of the shelf; the dots sit on the board below it */
+.shelf-section .carousel__btn {
+  position: absolute; top: 0; z-index: 4;
+  width: 16px; height: var(--row-h);
+  color: var(--paper); background: rgba(0,0,0,.45);
+  font-size: 1.1rem;
+  opacity: .7;
 }
+.shelf-section .shelf--cd ~ .carousel__btn { height: var(--album-row-h); }
+.shelf-section:hover .carousel__btn { opacity: .9; }
+.shelf-section .carousel__btn:hover, .shelf-section .carousel__btn:focus-visible { opacity: 1; }
+.shelf-section .carousel__btn--prev { left: 0; }
+.shelf-section .carousel__btn--next { right: 0; }
+.shelf-section .carousel__dots { top: auto; bottom: 1px; gap: 5px; }
+.shelf-section .carousel__dot { width: 6px; height: 6px; background: rgba(0,0,0,.3); }
+.shelf-section .carousel__dot.is-active { background: var(--paper); }
 
 /* spines. Static: nothing moves on hover. */
 .book {
@@ -369,22 +416,32 @@ body.page-reading { background: var(--pale-pink); }
   writing-mode: vertical-rl;
   max-height: 88%;
   overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
-  font: 700 9px/1 var(--font-body);
+  font: 700 11px/1 var(--font-body);
 }
+/* the last show leans left, pivoting on its bottom corner, until its top rests on the case before it.
+   The gap is case height x sin(12deg), so the top just meets its neighbor. */
+.shelf--show .shelf__page:last-child .book:last-child:not(:first-child) {
+  transform: rotate(-12deg);
+  transform-origin: bottom left;
+  margin-left: calc(var(--row-h) * var(--hf) * .208);
+}
+
+/* art nouveau bookend at the end of the books */
+.bookend { flex: 0 0 auto; height: calc(var(--row-h) * .72); width: calc(var(--row-h) * .432); margin-left: 1px; }
+
 .book:focus-visible { outline: 2px solid var(--paper); outline-offset: 1px; }
 .book.is-selected { outline: 2px solid var(--paper); outline-offset: -2px; filter: brightness(1.15); }
 
 /* ALBUMS: jewel cases shown from the front, each on its own little wooden display stand.
    A real jewel case is 142 x 125 mm, so the case is 1.136x as wide as it is tall. Cases take
-   the smaller of two sizes: 66% of the shelf height, or whatever lets all --n of them (and their
+   the smaller of two sizes: 66% of the album shelf's height, or whatever lets all --n of them (and their
    stands, 8px wider than the case) fit across. */
 .shelf--cd {
-  container-type: inline-size;
+  height: var(--album-row-h);
   --gap: 14px;
-  --case-h: min(calc(var(--row-h) * .66), calc(((100cqw - (var(--n, 5) - 1) * var(--gap)) / var(--n, 5) - 8px) / 1.136));
-  gap: var(--gap);
-  padding: 0 10px;
+  --case-h: min(calc(var(--album-row-h) * .66), calc(((100cqw - (var(--n, 5) - 1) * var(--gap)) / var(--n, 5) - 8px) / 1.136));
 }
+.shelf--cd .shelf__page { container-type: inline-size; gap: var(--gap); padding: 0 10px; }
 .album {
   position: relative;
   flex: 0 0 auto;
@@ -428,10 +485,11 @@ body.page-reading { background: var(--pale-pink); }
   padding: 4px;
 }
 .album__title {
-  font: 700 9px/1.2 var(--font-body); color: #fff; text-align: center;
+  font: 700 11px/1.2 var(--font-body); color: #fff; text-align: center;
   overflow: hidden; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical;
 }
-.album__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.album__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .2s; }
+.album__img.is-loaded { opacity: 1; }
 /* display stand: a front lip the case rests in, over a small base */
 .album__stand {
   position: relative;
@@ -467,9 +525,9 @@ body.page-reading { background: var(--pale-pink); }
 .book--movie::before { top: 1px; }
 .book--movie::after { bottom: 1px; }
 
-/* right column: title, review, past years */
+/* right column: title, then review. Pinned to the top so the title stays put whatever the review's length. */
 .shelf-side {
-  align-self: end;
+  align-self: start;
   min-width: 0;
   max-height: calc(100vh - var(--header-h) - var(--top-space) - var(--pad-b));
   display: flex; flex-direction: column; gap: .9rem;
@@ -478,7 +536,7 @@ body.page-reading { background: var(--pale-pink); }
 
 .featured-book {
   flex: 0 1 auto; min-height: 0; overflow: auto;
-  display: grid; grid-template-columns: 96px 1fr; gap: 1rem;
+  display: grid; grid-template-columns: 250px 1fr; align-items: start; gap: 1rem;
   padding: 1.1rem 1.2rem;
   background: var(--panel);
   border: 1px solid var(--line);
@@ -494,29 +552,25 @@ body.page-reading { background: var(--pale-pink); }
   box-shadow: inset 3px 0 rgba(255,255,255,.18);
 }
 .featured-book__cover--cd { aspect-ratio: 1; }
-/* looked-up cover art sits over the colored block; the block shows until the image loads */
+/* the colored block shows until the cover loads; every cover fills the same 2:3 frame (albums 1:1) */
 .featured-book__cover-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .featured-book__cover.has-art .featured-book__cover-title { visibility: hidden; }
+.featured-book__cover.is-shrunk { background: none !important; box-shadow: none; }
+.featured-book__cover.is-shrunk .featured-book__cover-img { object-fit: contain; }
 .featured-book h3 { margin: .1rem 0 0; font-size: 1.3rem; line-height: 1.15; }
 .featured-book p { margin: 0 0 .6em; }
 .featured-book__eyebrow { font-family: var(--font-mono); font-size: .8rem; font-style: italic; color: var(--brass); }
 .featured-book__author { color: var(--muted); }
-
-.past-years { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; font-size: .85rem; color: var(--muted); }
-.past-years a {
-  padding: .1em .7em;
-  background: var(--panel);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius);
-  color: var(--paper-text);
-}
-.past-years a:hover { border-color: var(--brass); }
 
 /* phones: stack and let the page scroll (your mobile block already sets main's top padding for the nav) */
 @media (max-width: 880px) {
   .shelf-stage { height: auto; grid-template-columns: minmax(0, 1fr); align-items: start; padding-inline: 1rem; }
   .bookcase { --row-h: 110px; }
   .shelf-side { order: -1; max-height: none; }
+}
+@media (max-width: 560px) {
+  .featured-book { grid-template-columns: 1fr; }
+  .featured-book__cover { max-width: 250px; }
 }
 
 .dossier .tag-list { color: var(--paper-text); } /* software skills + languages in full-strength text, not grey */
@@ -752,7 +806,7 @@ p a:hover { color: var(--accent); text-decoration-color: currentColor; }
 /* ============================================================
    HERO SOCIAL ICONS
    ============================================================ */
-.hero__social { display: flex; align-items: center; gap: 0.9rem; margin-top: 1.5rem; }
+.hero__social { display: flex; flex-direction: column; gap: 0.6rem; }
 .hero__social a {
   display: flex;
   align-items: center;
@@ -761,66 +815,131 @@ p a:hover { color: var(--accent); text-decoration-color: currentColor; }
   border: 1px solid var(--forest);
   border-radius: 50%;
   color: var(--forest);
-  transition: border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+  transition: border-color 0.15s ease, color 0.15s ease, transform 0.15s ease, box-shadow 0.25s ease;
 }
-.hero__social a:hover { border-color: var(--marquee-lt); color: var(--marquee-lt); transform: translateY(-2px); }
-.hero__social svg { width: 18px; height: 18px; }
+.hero__social svg { width: 18px; height: 18px; transition: filter 0.25s ease; }
+/* hover: the ring and icon light up like the neon on the rest of the page, in the tagline's purple */
+.hero__social a:hover, .hero__social a:focus-visible {
+  border-color: var(--marquee-lt); color: var(--marquee-lt); transform: translateY(-2px);
+  box-shadow: 0 0 0 1px rgba(251, 238, 242, .9), 0 0 6px var(--marquee-lt), 0 0 14px rgba(121, 49, 65, .45),
+              inset 0 0 6px rgba(121, 49, 65, .35);
+}
+.hero__social a:hover svg, .hero__social a:focus-visible svg {
+  filter: drop-shadow(0 0 1px #fbeef2) drop-shadow(0 0 3px var(--marquee-lt));
+}
 
 /* ============================================================
-   HERO LEVER - pull it to swap the tagline phrase
+   HERO SLOT MACHINE - pull it to swap the tagline phrase
+   Wrought iron and glass, matching the bookend on the shelf. Each reel is a strip of symbols
+   clipped to the window; main.js picks where each lands (--k) and the strip spins down to it.
    ============================================================ */
 .lever__hint {
-  margin: 0.9rem 0 0; /* room for the knob when the lever swings down */
+  margin: 0.6rem 0 0;
   font-size: 0.8rem;
   font-style: italic;
   color: var(--muted);
 }
 
-.lever {
+.slot {
   display: block;
   padding: 0;
-  width: 34px; height: 45px;
+  width: 100px; height: 90px;
   background: none;
   border: 0;
   cursor: pointer;
 }
-.lever svg { width: 100%; height: 100%; overflow: visible; }
-.lever__arm { transform-origin: 30px 62px; transform: rotate(25deg); transition: transform 0.2s ease; } /* resting tilted back */
-.lever__stick { fill: var(--brass-lt); stroke: var(--brass); stroke-width: 1.5; }
-.lever__knob  { fill: var(--marquee-lt); stroke: var(--marquee); stroke-width: 2; }
-.lever__shine { fill: var(--paper); opacity: 0.7; }
-.lever__base  { fill: var(--sage-lt); stroke: var(--sage); stroke-width: 2; }
-.lever__hub   { fill: var(--sage); }
-.lever__pivot { fill: var(--brass-lt); }
-.lever:hover .lever__arm { animation: lever-wiggle 1.2s ease-in-out; }
-.lever:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
-.lever.is-pulled .lever__arm { animation: lever-pull 1.8s cubic-bezier(.45,.05,.35,1.2); }
+.slot svg { width: 100%; height: 100%; overflow: visible; }
+.slot:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
 
-@keyframes lever-wiggle {
-  0%, 100% { transform: rotate(25deg); }
-  30% { transform: rotate(33deg); }
-  65% { transform: rotate(20deg); }
-}
-@keyframes lever-pull {
-  0%   { transform: rotate(25deg); }
-  35%  { transform: rotate(100deg); } /* swung forward and down, side-on */
-  100% { transform: rotate(25deg); }
+.slot__iron        { fill: none; stroke: var(--iron); stroke-width: 1.2; stroke-linecap: round; }
+.slot__scroll      { fill: none; stroke: var(--iron); stroke-width: .9; stroke-linecap: round; }
+.slot__scroll-gold { fill: none; stroke: var(--gold); stroke-width: .8; stroke-linecap: round; }
+.slot__cabinet     { fill: var(--glass); fill-opacity: .55; stroke: var(--iron); stroke-width: 1.2; }
+.slot__window      { fill: none; stroke: var(--iron); stroke-width: 1.4; }
+.slot__lead        { fill: none; stroke: var(--iron); stroke-width: 1.1; }
+.slot__leadline    { fill: none; stroke: var(--iron); stroke-width: .7; stroke-linecap: round; }
+.slot__glass-white { fill: var(--glass); stroke: var(--iron); stroke-width: .6; }
+.slot__green       { fill: var(--green); stroke: var(--iron); stroke-width: .6; }
+.slot__green-lt    { fill: var(--green-lt); stroke: var(--iron); stroke-width: .6; }
+.slot__gold        { fill: var(--gold); stroke: var(--iron); stroke-width: .6; }
+.slot__tray        { fill: var(--iron); stroke: var(--gold); stroke-width: .8; }
+.slot__stick       { fill: var(--iron); }
+.slot__twist       { fill: none; stroke: var(--gold); stroke-width: .6; }
+.slot__knob        { fill: var(--glass); stroke: var(--iron); stroke-width: 1.1; }
+.slot__hub         { fill: var(--iron); stroke: var(--gold); stroke-width: .8; }
+.slot__pivot       { fill: var(--gold); }
+
+
+/* symbols sit 24 units apart on each strip; --k is the one showing */
+.slot__strip { transform: translateY(calc(var(--k, 0) * -24px)); }
+.slot.is-pulled .slot__strip { animation: slot-spin var(--spin, 1s) cubic-bezier(.2,.7,.3,1.08) both; } /* reels stop left to right */
+@keyframes slot-spin {
+  from { transform: translateY(calc((var(--k, 0) + 6) * -24px)); } /* two full turns above where it stops */
+  to   { transform: translateY(calc(var(--k, 0) * -24px)); }
 }
 
-/* the swappable tagline phrase: a little window the phrases roll through */
+.slot__arm { transform-origin: 93px 62px; }
+.slot:hover .slot__arm { animation: slot-wiggle 1.2s ease-in-out; }
+.slot.is-pulled .slot__arm { animation: slot-pull 1s cubic-bezier(.45,.05,.35,1.2); }
+@keyframes slot-wiggle {
+  0%, 100% { transform: rotate(0); }
+  30% { transform: rotate(6deg); }
+  65% { transform: rotate(-3deg); }
+}
+@keyframes slot-pull {
+  0%   { transform: rotate(0); }
+  35%  { transform: rotate(130deg); } /* pulled forward and down */
+  100% { transform: rotate(0); }
+}
+
+/* each pull lights the machine like the neon tube behind "jay fernando": a white-hot edge and a green
+   halo glowing out from behind its outline, held a moment, then fading */
+.slot svg { filter: drop-shadow(0 0 0 transparent) drop-shadow(0 0 0 transparent) drop-shadow(0 0 0 transparent); }
+.slot.is-pulled svg { animation: slot-neon 1s ease-out; }
+@keyframes slot-neon {
+  10%, 35% { filter: drop-shadow(0 0 1px #fffdf6) drop-shadow(0 0 3px var(--forest)) drop-shadow(0 0 10px var(--forest-lt)); }
+}
+
+/* the vine that grows on the first pull, from the slot machine down past the "about" heading to a gold arrow
+   that links to that section. main.js draws it in page coordinates from the page's top left corner. */
+.vine { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; z-index: 5; }
+.vine__stem    { fill: none; stroke: var(--green); stroke-width: 1.2; stroke-linecap: round; }
+.vine__leaf    { fill: var(--green); stroke: var(--iron); stroke-width: .6; }
+.vine__leaf-lt { fill: var(--green-lt); stroke: var(--iron); stroke-width: .6; }
+.vine__bell    { fill: var(--glass); stroke: var(--iron); stroke-width: .6; }
+.vine__cap     { fill: var(--gold); stroke: var(--iron); stroke-width: .6; }
+.vine__pedicel { fill: none; stroke: var(--green); stroke-width: .7; }
+.vine__pulse   { fill: none; stroke: #fbeef2; stroke-width: 1.6; stroke-linecap: round;
+                 filter: drop-shadow(0 0 1.5px var(--marquee)) drop-shadow(0 0 5px var(--marquee-lt)); } /* the tagline's purple */
+.vine__arrow   { pointer-events: auto; cursor: pointer; }
+.vine__arrow path { fill: var(--gold); stroke: var(--iron); stroke-width: .7; }
+.vine__arrow:hover path, .vine__arrow:focus-visible path { fill: var(--iron); stroke: var(--gold); }
+/* leaves, bells and the arrow appear as the stem reaches them */
+.vine__bit { opacity: 0; transition: opacity .5s ease var(--delay, 0s); }
+.vine.is-grown .vine__bit { opacity: 1; }
+
+/* the swappable tagline phrase: its own line(s) under the fixed part, a window the phrases roll through.
+   main.js holds it at the height of the tallest phrase, so nothing below moves when it changes. */
 .hero__swap {
-  display: inline-block;
+  color: var(--marquee); /* same as the Download CV button */
+  display: block;
   position: relative;
-  vertical-align: bottom;
   overflow: hidden;
-  white-space: nowrap;
+}
+/* each pull: a little neon pulse in the tagline's own colour as the new phrase lands */
+.hero__swap.is-pulsing { animation: swap-pulse 1.1s ease-out; }
+@keyframes swap-pulse {
+  30%, 45% { text-shadow: 0 0 .05em #fbeef2, 0 0 .14em rgba(121, 49, 65, .35), 0 0 .32em rgba(121, 49, 65, .2); } /* --marquee-lt, faint */
 }
 .hero__swap-line { display: block; }
-.hero__swap-line--out { position: absolute; top: 0; left: 0; }
+.hero__swap-line--out { position: absolute; top: 0; left: 0; right: 0; }
 
 @media (prefers-reduced-motion: reduce) {
-  .lever:hover .lever__arm,
-  .lever.is-pulled .lever__arm { animation: none; }
+  .slot:hover .slot__arm,
+  .slot.is-pulled .slot__arm,
+  .slot.is-pulled .slot__strip,
+  .slot.is-pulled svg,
+  .hero__swap.is-pulsing { animation: none; }
 }
 
 /* ============================================================
@@ -851,6 +970,4 @@ p a:hover { color: var(--accent); text-decoration-color: currentColor; }
   .program-nav__toggle { display: flex; }
   main { margin-left: 0; padding-top: 64px; }
   .hero { min-height: auto; padding-top: 3rem; padding-bottom: 4rem; }
-  .featured-book { grid-template-columns: 1fr; }
-  .featured-book__cover { max-width: 180px; }
 }

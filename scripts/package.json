@@ -1,0 +1,11 @@
+{
+  "name": "bookshelf-scripts",
+  "private": true,
+  "description": "Helper scripts for the site. Not part of the site itself.",
+  "scripts": {
+    "covers": "node fetch-covers.js"
+  },
+  "dependencies": {
+    "sharp": "^0.32.6"
+  }
+}

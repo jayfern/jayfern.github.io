@@ -1,0 +1,105 @@
+{
+  "album|Born in the U.S.A.": {
+    "cover": "assets/covers/album-born-in-the-u-s-a.webp"
+  },
+  "album|CONFESSIONS II": {
+    "cover": "assets/covers/album-confessions-ii.webp"
+  },
+  "album|Middle of Nowhere": {
+    "cover": "assets/covers/album-middle-of-nowhere.webp"
+  },
+  "album|Music, Fashion, Film": {
+    "cover": "assets/covers/album-music-fashion-film.webp"
+  },
+  "album|The Girl of Your Dreams": {
+    "cover": "assets/covers/album-the-girl-of-your-dreams.webp"
+  },
+  "album|The Life of a Showgirl: The Encore": {
+    "cover": "assets/covers/album-the-life-of-a-showgirl-the-encore.webp"
+  },
+  "album|The Stranger": {
+    "cover": "assets/covers/album-the-stranger.webp"
+  },
+  "album|you seem pretty sad for a girl so in love": {
+    "cover": "assets/covers/album-you-seem-pretty-sad-for-a-girl-so-in-love.webp"
+  },
+  "album|Young Manhood and Other Donatable Organs": {
+    "cover": "assets/covers/album-young-manhood-and-other-donatable-organs.webp"
+  },
+  "book|1Q84": {
+    "cover": "assets/covers/book-1q84.webp",
+    "pages": 944
+  },
+  "book|Butter": {
+    "cover": "assets/covers/book-butter.webp",
+    "pages": 460
+  },
+  "book|Catch-22": {
+    "cover": "assets/covers/book-catch-22.webp",
+    "pages": 463
+  },
+  "book|GRE Premium Prep 2024": {
+    "cover": "assets/covers/book-gre-premium-prep-2024.webp",
+    "pages": 736
+  },
+  "book|Katabasis": {
+    "cover": "assets/covers/book-katabasis.webp",
+    "pages": 560
+  },
+  "book|Starship Troopers": {
+    "cover": "assets/covers/book-starship-troopers.webp",
+    "pages": 222
+  },
+  "book|The God of Small Things": {
+    "cover": "assets/covers/book-the-god-of-small-things.webp",
+    "pages": 356
+  },
+  "book|The Hacking for Defense Manual: Solving National Security Problems with the Lean Methodology": {
+    "cover": "assets/covers/book-the-hacking-for-defense-manual.webp",
+    "pages": 246
+  },
+  "book|The Virgin Suicides": {
+    "cover": "assets/covers/book-the-virgin-suicides.webp",
+    "pages": 249
+  },
+  "book|Ulysses": {
+    "cover": "assets/covers/book-ulysses.webp",
+    "pages": 736
+  },
+  "movie|Animals": {
+    "cover": "assets/covers/movie-animals.webp"
+  },
+  "movie|Banshees of Inisherin": {
+    "cover": "assets/covers/movie-banshees-of-inisherin.webp"
+  },
+  "movie|Dorothy": {
+    "cover": "assets/covers/movie-dorothy.webp"
+  },
+  "movie|Jailer 2": {
+    "cover": "assets/covers/movie-jailer-2.webp"
+  },
+  "movie|Sunrise on the Reaping": {
+    "cover": "assets/covers/movie-sunrise-on-the-reaping.webp"
+  },
+  "movie|Wildwood": {
+    "cover": "assets/covers/movie-wildwood.webp"
+  },
+  "movie|You Can See Everything": {
+    "cover": "assets/covers/movie-you-can-see-everything.webp"
+  },
+  "show|Deli Boys": {
+    "cover": "assets/covers/show-deli-boys.webp"
+  },
+  "show|Severance,": {
+    "cover": "assets/covers/show-severance.webp"
+  },
+  "show|Ted Lasso": {
+    "cover": "assets/covers/show-ted-lasso.webp"
+  },
+  "show|The Bear,": {
+    "cover": "assets/covers/show-the-bear.webp"
+  },
+  "show|The Rings of Power,": {
+    "cover": "assets/covers/show-the-rings-of-power.webp"
+  }
+}
