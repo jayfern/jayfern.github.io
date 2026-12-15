@@ -180,6 +180,7 @@ document.querySelectorAll("[data-carousel]").forEach((root) => initCarousel(root
 
 // phrases live in data/lever.json: each entry has the tagline "text" and the gray "hint"
 // shown under the lever while that phrase is up. they show in order, then loop.
+let rollTagline = () => {}; // moves the tagline on to the next phrase, once the phrases have loaded
 async function initLever() {
   const lever = document.getElementById("lever");
   const target = document.getElementById("hero-swap");
@@ -262,13 +263,15 @@ async function initLever() {
     lever.classList.remove("is-pulled");
     void lever.offsetWidth; // restart the pull animation on repeat clicks
     lever.classList.add("is-pulled");
+    nextPhrase();
+    flashNeon(document.documentElement, "is-neon"); // everything glows, as when the name or about is clicked
+  });
+  function nextPhrase() {
     index = (index + 1) % phrases.length;
     rollTo(phrases[index].text);
-    target.classList.remove("is-pulsing");
-    void target.offsetWidth; // restart the glow on repeat pulls
-    target.classList.add("is-pulsing");
     if (hint) hint.textContent = phrases[index].hint;
-  });
+  }
+  rollTagline = nextPhrase;
 }
 initLever();
 
@@ -351,6 +354,7 @@ let vine = null; // the drawn vine: its stem, the points it runs through, and th
 
 function drawVine(slot, headingEl, animate) {
   vine = null;
+  slot.classList.remove("is-lit");
   document.querySelector(".vine")?.remove();
   if (!matchMedia("(min-width: 881px)").matches) return; // the route is drawn for the side-by-side layout
   const slotBox = pageBox(slot);
@@ -361,7 +365,13 @@ function drawVine(slot, headingEl, animate) {
   const svg = document.createElementNS(SVG_NS, "svg");
   svg.setAttribute("class", "vine");
   const pts = VINE.stem.map(place);
-  svg.innerHTML = `<path class="vine__stem" d="${smoothPath(pts)}"/>`;
+  // the stem, with a green neon glow under it that lights with everything else (html.is-neon in css)
+  const d = smoothPath(pts);
+  svg.innerHTML = `<defs><filter id="vine-neon" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="3"/></filter></defs>
+    <path class="vine__glow" d="${d}" filter="url(#vine-neon)"/>
+    <path class="vine__stem" d="${d}"/>
+    <path class="vine__hit" d="${d}"/>`;
   document.body.appendChild(svg);
 
   const path = svg.querySelector(".vine__stem");
@@ -397,16 +407,16 @@ function drawVine(slot, headingEl, animate) {
   VINE.leaves.forEach((pt) => {
     const f = nearest(pt), p = at(f);
     bit(f, [50, -50].map((turn) => `<g transform="translate(${p.x} ${p.y}) rotate(${angleAt(f) + turn})">
-      <path class="vine__leaf" d="M0 0C3 -3.2 8 -3 11 0C8 3 3 3.2 0 0Z"/>
-      <path class="vine__leaf-lt" d="M0 0C3 -3.2 8 -3 11 0Z"/></g>`).join(""));
+      <g class="vine__leaf-grow"><path class="vine__leaf" d="M0 0C3 -3.2 8 -3 11 0C8 3 3 3.2 0 0Z"/>
+      <path class="vine__leaf-lt" d="M0 0C3 -3.2 8 -3 11 0Z"/></g></g>`).join(""));
   });
   // lily of the valley bells hanging from the stem
   VINE.bells.forEach((pt) => {
     const f = nearest(pt), p = at(f);
     bit(f, `<path class="vine__pedicel" d="M${p.x} ${p.y}v4"/>
-      <g transform="translate(${p.x} ${p.y + 7.5}) scale(.8)">
+      <g transform="translate(${p.x} ${p.y + 7.5}) scale(.8)"><g class="vine__bloom">
         <path class="vine__bell" d="M-5 4C-5.4 -4 5.4 -4 5 4L6 6.6L2.6 5.2L0 6.8L-2.6 5.2L-6 6.6Z"/>
-        <path class="vine__cap" d="M-2.8 -1.6Q0 -5 2.8 -1.6Z"/></g>`);
+        <path class="vine__cap" d="M-2.8 -1.6Q0 -5 2.8 -1.6Z"/></g></g>`);
   });
 
   // the gold spear tip, pointing on along the stem toward the about section
@@ -415,9 +425,22 @@ function drawVine(slot, headingEl, animate) {
     <path transform="translate(${end.x} ${end.y}) rotate(${angleAt(0.998)})" d="M-2 -4.5L11 0L-2 4.5L1.5 0Z"/></a>`);
 
   if (animate) {
-    path.style.strokeDasharray = length;
-    path.animate([{ strokeDashoffset: length }, { strokeDashoffset: 0 }], { duration: duration * 1000, easing: "linear" })
-      .finished.then(() => { path.style.strokeDasharray = ""; }, () => {}); // so a sway can't clip the tip
+    // the first grow comes in mutated (thick, glowing, leaves and lilies swollen), then fades to the delicate vine
+    svg.classList.add("is-mutant");
+    slot.classList.add("is-lit"); // the machine stays lit until the vine has grown
+    const glow = svg.querySelector(".vine__glow");
+    const growth = [path, glow].map((line) => {
+      line.style.strokeDasharray = length;
+      return line.animate([{ strokeDashoffset: length }, { strokeDashoffset: 0 }], { duration: duration * 1000, easing: "linear" });
+    });
+    growth[0].finished.then(() => {
+      [path, glow].forEach((line) => { line.style.strokeDasharray = ""; }); // so a sway can't clip the tip
+      svg.classList.add("is-full");
+      slot.classList.remove("is-lit");
+      setTimeout(() => svg.classList.remove("is-mutant"), 400);
+    }, () => {});
+  } else {
+    svg.classList.add("is-full");
   }
   svg.getBoundingClientRect(); // let the bits start hidden, so they fade in on cue
   svg.classList.add("is-grown");
@@ -430,27 +453,10 @@ function drawVine(slot, headingEl, animate) {
 const SWAY_SIZE = 2.5, SWAY_TRAVEL = 2.2, SWAY_TIME = 0.9; // furthest one sways in px; seconds to run the vine; seconds each stretch sways
 
 function swayVine() {
-  if (!vine || !vine.path.isConnected || vine.path.getAnimations().length) return; // not while it's still growing
+  if (!vine || !vine.path.isConnected || !vine.path.parentNode.classList.contains("is-full")) return; // not while it's still growing
   if (!vine.sway) vine.sway = swayGeometry(vine.pts);
   vine.sway.starts.push(performance.now());
   if (vine.sway.starts.length === 1) requestAnimationFrame(swayFrame);
-  pulseVine();
-}
-
-// a glowing pulse that runs down the stem with the breeze, like the neon flash on the machine
-function pulseVine() {
-  const { path } = vine;
-  const pulse = path.cloneNode();
-  pulse.setAttribute("class", "vine__pulse");
-  path.after(pulse); // over the stem, under the leaves and bells
-  const length = path.getTotalLength(), seg = 70;
-  pulse.style.strokeDasharray = `${seg} ${length + seg}`;
-  pulse.animate([
-    { strokeDashoffset: seg, opacity: 0 },
-    { opacity: 1, offset: 0.08 },
-    { opacity: 1, offset: 0.85 },
-    { strokeDashoffset: -length, opacity: 0 },
-  ], { duration: SWAY_TRAVEL * 1000, easing: "linear" }).finished.then(() => pulse.remove(), () => pulse.remove());
 }
 
 // how far along the stem each point is (0 to 1), and which way is sideways there
@@ -488,7 +494,7 @@ function swayFrame(now) {
     return [p[0] + across[i][0] * shift, p[1] + across[i][1] * shift];
   }));
   path.setAttribute("d", d);
-  path.parentNode.querySelectorAll(".vine__pulse").forEach((pulse) => pulse.setAttribute("d", d)); // pulses ride the sway
+  path.parentNode.querySelectorAll(".vine__glow, .vine__hit").forEach((line) => line.setAttribute("d", d)); // the glow and click area ride the sway
   // the leaves, bells and arrow move with the stem beside them
   bits.forEach(({ g, f }) => {
     const i = Math.max(1, along.findIndex((u) => u >= f));
@@ -499,16 +505,186 @@ function swayFrame(now) {
   if (sway.starts.length) requestAnimationFrame(swayFrame);
 }
 
-// click "jay fernando" or "about" for a quick neon flash (styled in css as .is-glowing)
+// neon flash (styled in css): pulling the slot machine, or clicking the name, "about", either photo or
+// the vine, lights everything that glows, with .is-neon on <html>
+function flashNeon(el, name) {
+  el.classList.remove(name);
+  void el.offsetWidth; // restart it on repeat clicks
+  el.classList.add(name);
+  clearTimeout(el.neonTimer);
+  el.neonTimer = setTimeout(() => el.classList.remove(name), 2100); // each flash lasts 2s (--neon-time)
+}
 document.querySelectorAll(".hero__title, #about h2").forEach((el) => {
   el.dataset.tube = el.textContent.trim(); // the tube light behind the word is drawn from this copy
-  el.addEventListener("click", () => {
-    el.classList.remove("is-glowing");
-    void el.offsetWidth; // restart it on repeat clicks
-    el.classList.add("is-glowing");
-  });
-  el.addEventListener("animationend", () => el.classList.remove("is-glowing"));
 });
+// clicking anything that glows lights everything and rolls the tagline on: the name, "about", both
+// photos, the vine (its stem and arrow), the tagline, the social icons and the menu sidebar (the slot
+// machine does the same from its own handler)
+function lightUp() {
+  flashNeon(document.documentElement, "is-neon");
+  rollTagline();
+}
+const GLOWS = ".hero__title, #about h2, .hero-photo, .about__portrait img, .vine__hit, .vine__arrow, .hero__swap, .hero__social a, .program-nav";
+document.addEventListener("click", (e) => { if (e.target.closest?.(GLOWS)) lightUp(); });
+
+/* ============================================================
+   MEADOW - overgrown grass along the bottom of the home page: up from the bottom of the footer,
+   filling the space under the second photo and wrapping round the bottom of the about text. Drawn behind the page in page coordinates, sized from
+   where the photo's caption and the text end, so it's redrawn when the layout changes.
+   ============================================================ */
+function drawMeadow() {
+  document.querySelector(".meadow")?.remove();
+  const caption = document.querySelector(".about__portrait p");
+  const copy = document.querySelector(".about__copy");
+  const footer = document.querySelector(".site-footer");
+  const section = document.getElementById("about");
+  if (!caption || !copy || !footer || !section) return;
+
+  const cap = pageBox(caption), text = pageBox(copy), foot = pageBox(footer), area = pageBox(section);
+  const ground = foot.top; // the grass grows from the footer's top line
+  const left = area.left, width = area.width;
+  const sideBySide = cap.right < text.left;
+  // how tall the grass may grow at each x: into the empty space under the caption and under the text,
+  // stopping short of both; on narrow screens, where they stack, a band along the bottom
+  const underCaption = ground - cap.bottom - 18;
+  const underText = Math.max(40, ground - text.bottom - 14);
+  const reach = (x) => {
+    if (!sideBySide) return 110;
+    // eased across the gutter and a little way either side of it, so there's no cliff between them
+    const t = Math.min(1, Math.max(0, (x - cap.right + 70) / Math.max(1, text.left - cap.right + 140)));
+    return underCaption + (underText - underCaption) * t * t * (3 - 2 * t);
+  };
+
+  let seed = 7; // the same meadow every time
+  const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const r = (a, b) => a + rand() * (b - a);
+  const n = (v) => Math.round(v * 10) / 10;
+  const P = (pts) => smoothPath(pts.map(([x, y]) => [n(x), n(y)]));
+  // a grass blade: a slender curve from the ground, tall ones bending over further and broader at the base
+  const blade = (x, h, tone, lean = r(-0.28, 0.28) * h, base = ground) => {
+    lean = Math.max(-80, Math.min(80, lean));
+    // keep the tip in the empty space where it ends up, not just where the blade's rooted
+    // (and inside the meadow's edges); a blade that's too tall stops somewhere short of the limit, so the
+    // tops stay ragged instead of trimmed level
+    lean = Math.max(left + 2 - x, Math.min(left + width - 2 - x, lean));
+    const room = Math.min(reach(x), reach(x + lean)) - (ground - base);
+    if (h > room) { const k = Math.max(0, room * r(0.6, 1)) / h; lean *= k; h *= k; }
+    if (h < 2) return "";
+    const w = Math.min(8, Math.max(1.6, h * r(0.02, 0.03)));
+    const tipX = x + lean, tipY = base - h, cx = x + lean * 0.15, cy = base - h * 0.6;
+    return `<path class="meadow__blade meadow__blade--${tone}" data-x="${n(x)}" data-h="${n(h)}" data-b="${n(base)}" d="M${n(x - w)} ${n(base)}` +
+      `Q${n(cx - w * 0.5)} ${n(cy)} ${n(tipX)} ${n(tipY)}Q${n(cx + w * 0.5)} ${n(cy)} ${n(x + w)} ${n(base)}Z"/>`;
+  };
+  // rolling banks for a layer of grass to grow on, so the layers root at different levels: a few slow
+  // swells (flat to the footer in places), capped so they stay low under the text
+  const bank = (amp) => {
+    const waves = [0, 1, 2].map(() => [r(0.01, 0.03), r(0, 6.3), r(0.4, 1)]);
+    return (x) => {
+      const v = waves.reduce((sum, [f, ph, a]) => sum + Math.sin(x * f + ph) * a, 0) / 2;
+      return Math.max(0, Math.min(reach(x) * 0.45, v * amp));
+    };
+  };
+  // the bank itself, in the layer's colour, so the lifted grass has ground under it
+  const mound = (lift, tone) => {
+    const pts = [];
+    for (let x = left; x <= left + width; x += 4) pts.push([x, ground - lift(x)]);
+    return `<path class="meadow__blade--${tone}" d="${P(pts)}L${n(left + width)} ${n(ground)}L${n(left)} ${n(ground)}Z"/>`;
+  };
+  // one layer of grass, grown in tufts rather than a level lawn: each tuft has its own height, fans out
+  // from its root, and some are only stubble, with low blades scattered between them
+  const grass = (lo, hi, tones, dense = () => 1, most = Infinity, lift = null) => {
+    const banked = !!lift;
+    let out = banked ? mound(lift, tones[0]) : "";
+    // blades on a bank are rooted a little way down into it, so their flat ends never show
+    const root = banked ? (x) => ground - lift(x) + Math.min(6, lift(x)) : () => ground;
+    lift = lift || (() => 0);
+    for (let x = left + r(0, 20); x < left + width; x += r(6, 20) / dense(x)) {
+      const roll = r(0, 1); // now and then a patch of stubble, or a tuft shooting up past the rest
+      const tall = roll < 0.12 ? r(0.1, 0.25) : roll > 0.88 ? r(hi, 1) : r(lo, hi);
+      const spread = r(5, 14), count = Math.round(r(6, 13));
+      for (let i = 0; i < count; i++) {
+        const off = r(-1, 1), bx = x + off * spread;
+        if (bx < left + 2 || bx > left + width - 2) continue;
+        const h = Math.min(most, reach(bx) * tall * r(0.55, 1.1) * (1 - Math.abs(off) * 0.35));
+        if (h > 3) out += blade(bx, h + ground - root(bx) - lift(bx), tones[Math.floor(r(0, tones.length))], off * h * 0.35 + r(-0.12, 0.12) * h, root(bx));
+      }
+      const gx = x + r(8, 18);
+      out += blade(gx, reach(gx) * r(0.03, 0.12) + ground - root(gx) - lift(gx), tones[0], undefined, root(gx)); // a low blade in the gap
+    }
+    // a fringe of short blades all along the bank's top, over the roots of the rest, so the edge reads as turf
+    if (banked) for (let x = left; x < left + width; x += r(1.5, 3.5)) {
+      if (lift(x) > 1) out += blade(x, r(6, 16) + Math.min(6, lift(x)), tones[Math.floor(r(0, tones.length))], undefined, root(x));
+    }
+    return out;
+  };
+  // a thick, even-ish sward at the foot of it all, so the grass reads full rather than see-through
+  const sward = (tones) => {
+    let out = "";
+    for (let x = left + 1; x < left + width - 1; x += r(1.2, 2.6)) {
+      out += blade(x, Math.min(reach(x), r(12, 30) * (0.7 + 0.6 * rand())), tones[Math.floor(r(0, tones.length))]);
+    }
+    return out;
+  };
+  const svg = document.createElementNS(SVG_NS, "svg");
+  svg.setAttribute("class", "meadow");
+  svg.setAttribute("aria-hidden", "true");
+  // tall soft grass at the back on the highest banks, then shorter grass on lower ones, a thick sward
+  // along the footer, and short grass in front
+  svg.innerHTML = `<g class="meadow__grass">${grass(0.55, 1, ["pale", "pale", "sage"], undefined, Infinity, bank(60))}</g>
+    <g class="meadow__grass">${grass(0.3, 0.8, ["sage", "mid", "pale"], undefined, Infinity, bank(30))}</g>
+    <g class="meadow__grass">${sward(["sage", "mid", "mid", "pale"])}</g>
+    <g class="meadow__grass">${grass(0.1, 0.45, ["mid", "deep", "sage"])}</g>`;
+  document.body.appendChild(svg);
+  meadow = { ground, blades: [...svg.querySelectorAll(".meadow__blade")].map((el) => ({ el, x: +el.dataset.x, h: +el.dataset.h, b: +el.dataset.b })) };
+}
+
+// the grass rustles round the mouse: blades near it bend the way it's moving (and a little away from it),
+// then spring back with a wobble. The meadow sits behind the page, so this follows the mouse everywhere
+// and only acts when it's over the grass
+let meadow = null;
+function initRustle() {
+  if (!matchMedia("(hover: hover) and (pointer: fine)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const RADIUS = 60;
+  let lastX = null, pending = null;
+  const settle = (el) => {
+    el.style.transition = "transform 1.4s cubic-bezier(.25, 1.9, .4, 1)"; // overshoots back and forth as it settles
+    el.style.transform = "";
+  };
+  const rustle = () => {
+    const { x, y } = pending;
+    pending = null;
+    const moved = lastX === null ? 0 : x - lastX;
+    lastX = x;
+    if (!meadow || y > meadow.ground + 4 || !moved) return;
+    for (const blade of meadow.blades) {
+      const dx = blade.x - x;
+      if (Math.abs(dx) > RADIUS || y < blade.b - blade.h || y > blade.b + 4) continue; // too far along, or above its tip
+      const near = 1 - Math.abs(dx) / RADIUS;
+      const angle = Math.max(-16, Math.min(16, moved * 0.9)) * near + Math.sign(dx) * 5 * near;
+      blade.el.style.transition = "transform .18s ease-out";
+      blade.el.style.transform = `rotate(${angle.toFixed(1)}deg)`;
+      clearTimeout(blade.timer);
+      blade.timer = setTimeout(() => settle(blade.el), 160);
+    }
+  };
+  document.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse") return;
+    if (!pending) requestAnimationFrame(rustle);
+    pending = { x: e.pageX, y: e.pageY };
+  }, { passive: true });
+}
+
+if (document.getElementById("about") && document.querySelector(".about__portrait")) {
+  drawMeadow();
+  initRustle();
+  document.fonts?.ready.then(drawMeadow);
+  window.addEventListener("load", drawMeadow);
+  let meadowTimer;
+  window.addEventListener("resize", () => {
+    clearTimeout(meadowTimer);
+    meadowTimer = setTimeout(drawMeadow, 150);
+  });
+}
 
 const yearEl = document.getElementById("year");
 if (yearEl) yearEl.textContent = new Date().getFullYear();

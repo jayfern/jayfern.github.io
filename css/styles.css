@@ -85,6 +85,15 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 img { max-width: 100%; display: block; }
 button { font: inherit; }
 
+/* every clickable thing gets a light glow on hover: a pale halo that shows on the dark nav and shelves,
+   and a faint purple one that shows on the light pages. Zero specificity, so anything with its own
+   hover or selected look keeps it */
+:where(a, button, summary, [role="button"]):is(:hover, :focus-visible) {
+  filter: drop-shadow(0 0 2px rgba(255, 253, 246, .75)) drop-shadow(0 0 5px rgba(121, 49, 65, .3));
+}
+.hero__social a { filter: none; } /* has its own neon ring */
+.slot:is(:hover, :focus-visible) { filter: drop-shadow(0 0 2px rgba(255, 253, 246, .75)) drop-shadow(0 0 5px rgba(78, 125, 79, .45)); } /* green, like its pull */
+
 :focus-visible {
   outline: 2px solid var(--brass);
   outline-offset: 3px;
@@ -205,6 +214,7 @@ main { margin-left: var(--nav-w); }
   padding: 0 var(--gutter); 
   position: relative;
   overflow: hidden;
+  overflow: clip visible; /* clip sideways only, so the photo's glow can spread down past the bottom */
 }
 .hero__title { 
   font-size: clamp(3.4rem, 9vw, 6.6rem); 
@@ -250,11 +260,87 @@ main { margin-left: var(--nav-w); }
   opacity: 0;
   pointer-events: none;
 }
-.is-glowing::before { animation: neon-tube 1s ease-out; }
+/* hover: a light glow in each word's own colour, a hint that it can be clicked */
+.hero__title, #about h2 { transition: text-shadow .25s ease; }
+.hero__title:hover, #about h2:hover { text-shadow: 0 0 .06em rgba(255, 253, 246, .9), 0 0 .3em var(--glow); }
+:root { --neon-time: 2s; } /* how long each neon flash lasts */
 @keyframes neon-tube {
-  10%, 35% { opacity: 1; }
+  8%, 45% { opacity: 1; }
 }
-@media (prefers-reduced-motion: reduce) { .is-glowing { animation: none; } }
+
+/* pulling the slot machine or clicking either word lights everything that glows at once: both words, the slot machine, the tagline,
+   the social icons, the menu sidebar, both photos and the vine once it has grown (main.js adds .is-neon
+   to <html>). The photos' glow pulses outward from their edges */
+html.is-neon :is(.hero__title, #about h2)::before { animation: neon-tube var(--neon-time) ease-out; }
+html.is-neon .slot svg { animation: slot-neon var(--neon-time) ease-out; }
+/* the first grow comes in mutated, then eases back to the delicate vine as .is-mutant comes off */
+.vine__stem { transition: stroke-width 1.8s ease; }
+.vine__glow { transition: opacity 1.8s ease; }
+.vine__leaf-grow, .vine__bloom { transition: transform 1.8s ease; }
+.vine.is-mutant .vine__stem { stroke-width: 3; }
+.vine.is-mutant .vine__glow { opacity: 1; }
+.vine.is-mutant .vine__leaf-grow { transform: scale(1.75, 1.6); }
+.vine.is-mutant .vine__bloom { transform: scale(2.3); }
+
+/* the vine, once grown, mutates: the stem swells, the leaves grow, over a green glow, then all settle back */
+html.is-neon .vine.is-full .vine__glow { animation: neon-tube var(--neon-time) ease-out; }
+html.is-neon .vine.is-full .vine__stem { animation: vine-swell var(--neon-time) ease-in-out; }
+html.is-neon .vine.is-full .vine__leaf-grow { animation: leaf-mutate var(--neon-time) ease-in-out; }
+html.is-neon .vine.is-full .vine__bloom { animation: bell-bloom var(--neon-time) cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes vine-swell {
+  20% { stroke-width: 2.6; }
+  32% { stroke-width: 2.1; }
+  48% { stroke-width: 3; }
+}
+/* the lilies burst open: swelling past twice their size, flaring wide, shuddering, then closing back */
+@keyframes bell-bloom {
+  14% { transform: scale(2.2, 1.9) rotate(-8deg); }
+  22% { transform: scale(1.8, 2.1) rotate(6deg); }
+  32% { transform: scale(2.5, 2.2) rotate(-4deg); }
+  46% { transform: scale(2.3, 2.3) rotate(3deg); }
+}
+@keyframes leaf-mutate {
+  18% { transform: scale(1.5, 1.3); }
+  30% { transform: scale(1.35, 1.5); }
+  46% { transform: scale(1.75, 1.6); }
+}
+html.is-neon .hero__swap { animation: swap-pulse var(--neon-time) ease-out; }
+html.is-neon .hero__social a { animation: edge-purple var(--neon-time) ease-out; }
+html.is-neon .program-nav { animation: edge-green var(--neon-time) ease-out; }
+html.is-neon .hero-photo { animation: photo-pulse-green var(--neon-time) ease-out; }
+html.is-neon .about__portrait img { animation: photo-pulse-purple var(--neon-time) ease-out; }
+/* everything that glows on a click glows lightly on hover, in its own colour, and shows it can be clicked */
+.hero-photo, .about__portrait img, .hero__swap, .program-nav, .vine__hit { cursor: pointer; }
+.hero-photo, .about__portrait img, .program-nav { transition: box-shadow .3s ease; }
+.hero-photo:hover { box-shadow: 0 0 2px 1px rgba(243, 248, 230, .8), 0 0 12px 2px rgba(78, 125, 79, .35); }
+.about__portrait img:hover { box-shadow: 0 0 2px 1px rgba(251, 238, 242, .8), 0 0 12px 2px rgba(121, 49, 65, .3); }
+.program-nav:hover { box-shadow: 0 0 2px 1px rgba(243, 248, 230, .6), 0 0 10px 1px rgba(163, 195, 115, .35); }
+.hero__swap { transition: text-shadow .3s ease; }
+.hero__swap:hover { text-shadow: 0 0 .1em rgba(255, 253, 246, .9), 0 0 .5em rgba(121, 49, 65, .25); }
+.vine { transition: filter .3s ease; }
+.vine.is-full:has(.vine__hit:hover, .vine__arrow:hover) { filter: drop-shadow(0 0 2px rgba(243, 248, 230, .9)) drop-shadow(0 0 5px rgba(163, 195, 115, .6)); }
+@keyframes edge-green {
+  8%, 45% { box-shadow: 0 0 2px 1px rgba(243, 248, 230, .9), 0 0 10px 2px var(--forest), 0 0 26px 4px var(--forest-lt); }
+}
+@keyframes edge-purple {
+  8%, 45% { box-shadow: 0 0 2px 1px rgba(251, 238, 242, .9), 0 0 10px 2px var(--marquee-lt), 0 0 26px 4px rgba(121, 49, 65, .55); }
+}
+/* a bright edge that swells outward and fades as it spreads */
+@keyframes photo-pulse-green {
+  0%   { box-shadow: 0 0 0 0 rgba(243, 248, 230, 0), 0 0 0 0 rgba(78, 125, 79, 0), 0 0 0 0 rgba(163, 195, 115, 0); }
+  12%  { box-shadow: 0 0 3px 2px rgba(243, 248, 230, .95), 0 0 12px 4px rgba(78, 125, 79, .8), 0 0 28px 8px rgba(163, 195, 115, .7); }
+  100% { box-shadow: 0 0 30px 40px rgba(243, 248, 230, 0), 0 0 50px 70px rgba(78, 125, 79, 0), 0 0 90px 110px rgba(163, 195, 115, 0); }
+}
+@keyframes photo-pulse-purple {
+  0%   { box-shadow: 0 0 0 0 rgba(251, 238, 242, 0), 0 0 0 0 rgba(121, 49, 65, 0), 0 0 0 0 rgba(121, 49, 65, 0); }
+  12%  { box-shadow: 0 0 3px 2px rgba(251, 238, 242, .95), 0 0 12px 4px rgba(121, 49, 65, .6), 0 0 28px 8px rgba(121, 49, 65, .4); }
+  100% { box-shadow: 0 0 30px 40px rgba(251, 238, 242, 0), 0 0 50px 70px rgba(121, 49, 65, 0), 0 0 90px 110px rgba(121, 49, 65, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.is-neon :is(.hero__title, #about h2)::before,
+  html.is-neon .vine.is-full :is(.vine__glow, .vine__stem, .vine__leaf-grow, .vine__bloom),
+  html.is-neon :is(.slot svg, .hero__swap, .hero__social a, .program-nav, .hero-photo, .about__portrait img) { animation: none; }
+}
 .section__sub { margin-bottom: 0; }
 
 /* ============================================================
@@ -270,6 +356,15 @@ main { margin-left: var(--nav-w); }
 }
 .portrait-frame__label { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em; color: var(--muted); }
 .about__copy { max-width: 62ch; font-size: 1.05rem; }
+/* the meadow along the bottom of the home page (drawn by main.js): grass up from the bottom of the footer,
+   under the second photo and round the bottom of the about text, behind the words */
+.meadow { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; z-index: -1; }
+/* soft grass, no outlines, in four greens. Each blade bends from its base when the mouse rustles it */
+.meadow__blade { transform-box: fill-box; transform-origin: 50% 100%; }
+.meadow__blade--pale { fill: #b9d39a; }
+.meadow__blade--sage { fill: #96bf7f; }
+.meadow__blade--mid  { fill: #7aab68; }
+.meadow__blade--deep { fill: #5f9156; }
 @media (max-width: 720px) {
   .about__grid { grid-template-columns: 1fr; }
   .portrait-frame { max-width: 200px; }
@@ -892,13 +987,15 @@ p a:hover { color: var(--accent); text-decoration-color: currentColor; }
   100% { transform: rotate(0); }
 }
 
-/* each pull lights the machine like the neon tube behind "jay fernando": a white-hot edge and a green
-   halo glowing out from behind its outline, held a moment, then fading */
+/* the machine's neon glow, like the tube behind "jay fernando": a white-hot edge and a green halo glowing
+   out from behind its outline (played with everything else, see html.is-neon) */
 .slot svg { filter: drop-shadow(0 0 0 transparent) drop-shadow(0 0 0 transparent) drop-shadow(0 0 0 transparent); }
-.slot.is-pulled svg { animation: slot-neon 1s ease-out; }
 @keyframes slot-neon {
-  10%, 35% { filter: drop-shadow(0 0 1px #fffdf6) drop-shadow(0 0 3px var(--forest)) drop-shadow(0 0 10px var(--forest-lt)); }
+  8%, 45% { filter: drop-shadow(0 0 1px #fffdf6) drop-shadow(0 0 3px var(--forest)) drop-shadow(0 0 10px var(--forest-lt)); }
 }
+/* and stays lit while the vine first grows (.is-lit), fading out once it's done */
+.slot svg { transition: filter 1s ease; }
+.slot.is-lit svg { filter: drop-shadow(0 0 1px #fffdf6) drop-shadow(0 0 3px var(--forest)) drop-shadow(0 0 10px var(--forest-lt)); }
 
 /* the vine that grows on the first pull, from the slot machine down past the "about" heading to a gold arrow
    that links to that section. main.js draws it in page coordinates from the page's top left corner. */
@@ -909,9 +1006,11 @@ p a:hover { color: var(--accent); text-decoration-color: currentColor; }
 .vine__bell    { fill: var(--glass); stroke: var(--iron); stroke-width: .6; }
 .vine__cap     { fill: var(--gold); stroke: var(--iron); stroke-width: .6; }
 .vine__pedicel { fill: none; stroke: var(--green); stroke-width: .7; }
-.vine__pulse   { fill: none; stroke: #fbeef2; stroke-width: 1.6; stroke-linecap: round;
-                 filter: drop-shadow(0 0 1.5px var(--marquee)) drop-shadow(0 0 5px var(--marquee-lt)); } /* the tagline's purple */
+.vine__glow    { fill: none; stroke-linecap: round; opacity: 0; stroke: var(--forest-lt); stroke-width: 7; }
+.vine__leaf-grow { transform-origin: 0 0; } /* grows from where the leaf meets the stem */
+.vine__bloom { transform-origin: 0 -4.4px; } /* swells from where the bell hangs off its stalk */
 .vine__arrow   { pointer-events: auto; cursor: pointer; }
+.vine__hit     { fill: none; stroke: transparent; stroke-width: 14; pointer-events: stroke; } /* a wider target than the stem, for clicks */
 .vine__arrow path { fill: var(--gold); stroke: var(--iron); stroke-width: .7; }
 .vine__arrow:hover path, .vine__arrow:focus-visible path { fill: var(--iron); stroke: var(--gold); }
 /* leaves, bells and the arrow appear as the stem reaches them */
@@ -925,21 +1024,19 @@ p a:hover { color: var(--accent); text-decoration-color: currentColor; }
   display: block;
   position: relative;
   overflow: hidden;
+  padding: .5em 1.2em; margin: -.5em -1.2em; /* room for the glow to spread, without moving the text */
 }
-/* each pull: a little neon pulse in the tagline's own colour as the new phrase lands */
-.hero__swap.is-pulsing { animation: swap-pulse 1.1s ease-out; }
+/* the tagline's neon pulse, in its own colour (played with everything else, see html.is-neon) */
 @keyframes swap-pulse {
-  30%, 45% { text-shadow: 0 0 .05em #fbeef2, 0 0 .14em rgba(121, 49, 65, .35), 0 0 .32em rgba(121, 49, 65, .2); } /* --marquee-lt, faint */
+  15%, 45% { text-shadow: 0 0 .05em #fbeef2, 0 0 .14em rgba(121, 49, 65, .35), 0 0 .45em rgba(121, 49, 65, .22), 0 0 .9em rgba(121, 49, 65, .14); } /* --marquee-lt, faint but wide */
 }
 .hero__swap-line { display: block; }
-.hero__swap-line--out { position: absolute; top: 0; left: 0; right: 0; }
+.hero__swap-line--out { position: absolute; top: .5em; left: 1.2em; right: 1.2em; }
 
 @media (prefers-reduced-motion: reduce) {
   .slot:hover .slot__arm,
   .slot.is-pulled .slot__arm,
-  .slot.is-pulled .slot__strip,
-  .slot.is-pulled svg,
-  .hero__swap.is-pulsing { animation: none; }
+  .slot.is-pulled .slot__strip { animation: none; }
 }
 
 /* ============================================================
