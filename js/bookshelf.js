@@ -3,16 +3,22 @@ const ROOM_BACKGROUND = "";
 
 // Each section reads one array from data/books.json ("shelf" stays the key for books). Each inner list is
 // one shelf of the bookcase; sections sharing a shelf sit side by side, each paging through its own items.
-// type picks the look (book spine, front-facing CD on a stand, DVD case); perRow is how many show at a time.
-// The bookcase is sized to the albums: if you change their perRow, change --across in .bookcase (styles.css) too.
+// type picks the look (book spine, front-facing CD on a stand, DVD box set, DVD case). Books, shows and
+// movies are dealt into pages by how many fit across their shelf (see paginate); albums show perPage at a time. The bookcase is sized to the albums: if you change their perPage, change --across in
+// .bookcase (styles.css) too.
 const SHELF_ROWS = [
-  [{ key: "shelf",  label: "Books",  eyebrow: "Book",  type: "book",  perRow: 12, now: "Currently reading" }],
-  [{ key: "albums", label: "Albums", eyebrow: "Album", type: "cd",    perRow: 4,  now: "Currently listening to" }],
+  [{ key: "shelf",  label: "Books",  eyebrow: "Book",  type: "book",  now: "Currently reading" }],
+  [{ key: "albums", label: "Albums", eyebrow: "Album", type: "cd",    perPage: 4, now: "Currently listening to" }],
   [
-    { key: "shows",  label: "Shows",  eyebrow: "Show",  type: "show",  perRow: 9, now: "Currently watching" },
-    { key: "movies", label: "Movies", eyebrow: "Movie", type: "movie", perRow: 9, now: "Currently watching" },
+    { key: "shows",  label: "Shows",  eyebrow: "Show",  type: "show",  now: "Currently watching" },
+    { key: "movies", label: "Movies", eyebrow: "Movie", type: "movie", now: "Currently watching" },
   ],
 ];
+// a page's padding at each end (in px, as .shelf__page in styles.css): wider when there are paging arrows,
+// so they never cover the first or last item
+const PAGE_PAD = 8, PAGE_PAD_ARROWS = 22;
+const SPINE_GAP = 2;     // between spines, as .shelf__page's gap
+const DVD_MAX_W = 36;    // the widest a DVD spine is stretched to fill its shelf
 
 // Spine colors and book heights are picked from these lists rather than set per item.
 // The pick is based on the title, so each item keeps the same look on every visit.
@@ -97,7 +103,8 @@ async function renderBookshelf() {
 
     if (shelvesMount) {
       shelvesMount.innerHTML = "";
-      // one section: its own stretch of shelf and board, paging through its items perRow at a time
+      // one section: its own stretch of shelf and board. Its items are built once; layout() deals them
+      // into pages for the shelf's current size
       function buildSection(section, items) {
         const el = document.createElement("div");
         el.className = "shelf-section";
@@ -107,47 +114,36 @@ async function renderBookshelf() {
           <div class="shelf shelf--${section.type}"><div class="carousel__track"></div></div>
           <div class="shelf__board" aria-hidden="true"></div>
         `;
-        const track = el.querySelector(".carousel__track");
-        el.querySelector(".shelf").style.setProperty("--n", section.perRow); // CD cases size themselves so a full set fits
+        const shelf = el.querySelector(".shelf");
+        if (section.perPage) shelf.style.setProperty("--n", section.perPage); // CD cases size themselves so a full set fits
+        const build = section.type === "cd" ? buildAlbum : buildSpine;
         let prevColor = null;
-        let currentPage = 0;
-        for (let i = 0; i < items.length; i += section.perRow) {
-          const page = document.createElement("div");
-          page.className = "shelf__page";
-          items.slice(i, i + section.perRow).forEach((item) => {
-            prevColor = pickColor(item, prevColor);
-            const build = section.type === "cd" ? buildAlbum : buildSpine;
-            const spine = build(item, section.type, (s) => select(s, item, section.eyebrow, section.type),
-              pagesOf(item, section.type));
-            page.appendChild(spine);
-            // "current": true in books.json opens the page on that item
-            if (item.current) {
-              select(spine, item, section.now, section.type);
-              currentPage = i / section.perRow;
-            }
-          });
-          if (section.type === "book") page.insertAdjacentHTML("beforeend", BOOKEND);
-          track.appendChild(page);
-        }
-        if (track.children.length > 1) {
-          el.insertAdjacentHTML("beforeend", `
-            <button class="carousel__btn carousel__btn--prev" aria-label="Previous ${section.label.toLowerCase()}">‹</button>
-            <button class="carousel__btn carousel__btn--next" aria-label="More ${section.label.toLowerCase()}">›</button>
-            <div class="carousel__dots"></div>
-          `);
-          initCarousel(el, "page")(currentPage);
-        }
-        return el;
+        const pieces = items.map((item) => {
+          prevColor = pickColor(item, prevColor);
+          const piece = build(item, section.type, (s) => select(s, item, section.eyebrow, section.type),
+            pagesOf(item, section.type));
+          // "current": true in books.json opens the shelf on that item
+          if (item.current) select(piece, item, section.now, section.type);
+          return piece;
+        });
+        const pager = makePager(el, section.label);
+        const layout = () => pager.show(paginate(section, pieces, shelf), pieces.find((p) => p.classList.contains("is-selected")));
+        return { el, layout };
       }
 
       let totalRows = 0;
       let albumRows = 0;
+      const layouts = [];
       SHELF_ROWS.forEach((sections) => {
         const filled = sections.filter((section) => Array.isArray(data[section.key]) && data[section.key].length);
         if (!filled.length) return;
         const row = document.createElement("div");
         row.className = "shelf-row";
-        filled.forEach((section) => row.appendChild(buildSection(section, data[section.key])));
+        filled.forEach((section) => {
+          const { el, layout } = buildSection(section, data[section.key]);
+          row.appendChild(el);
+          layouts.push(layout);
+        });
         shelvesMount.appendChild(row);
         totalRows++;
         if (filled.some((section) => section.type === "cd")) albumRows++;
@@ -156,12 +152,21 @@ async function renderBookshelf() {
       shelvesMount.classList.add("bookcase");
       shelvesMount.style.setProperty("--rows", totalRows || 1);
       shelvesMount.style.setProperty("--album-rows", albumRows);
-      fitSpineTitles(shelvesMount);
-      let resizeTimer;
-      window.addEventListener("resize", () => {
+      // the shelves' size follows the window, so how many items fit on a page does too
+      const relayout = () => {
+        layouts.forEach((layout) => layout());
+        fitSpineTitles(shelvesMount);
+      };
+      relayout();
+      // re-packed whenever the bookcase changes size (it follows the window's height as well as its width)
+      let resizeTimer, lastSize = `${shelvesMount.clientWidth}x${shelvesMount.clientHeight}`;
+      new ResizeObserver(() => {
+        const size = `${shelvesMount.clientWidth}x${shelvesMount.clientHeight}`;
+        if (size === lastSize) return;
+        lastSize = size;
         clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(() => fitSpineTitles(shelvesMount), 150);
-      });
+        resizeTimer = setTimeout(relayout, 150);
+      }).observe(shelvesMount);
     }
   } catch (err) {
     if (shelvesMount) {
@@ -171,9 +176,113 @@ async function renderBookshelf() {
   }
 }
 
+// Deals a section's items into pages to fit its shelf as it is now. Pages are padded clear of the arrows,
+// which only show when there is more than one page. Returns a list of pages, each a list of the nodes to
+// put on it.
+function paginate(section, pieces, shelf) {
+  if (section.type === "cd") {
+    const pages = [];
+    for (let i = 0; i < pieces.length; i += section.perPage) pages.push(pieces.slice(i, i + section.perPage));
+    return pages;
+  }
+  const pack = section.type === "book" ? packBooks : packDvds;
+  const pages = pack(pieces, shelf.clientWidth - 2 * PAGE_PAD, shelf.clientHeight, section.type);
+  return pages.length > 1 ? pack(pieces, shelf.clientWidth - 2 * PAGE_PAD_ARROWS, shelf.clientHeight, section.type) : pages;
+}
+
+// books side by side until the next would run past the end of the shelf, each page closed by a bookend
+function packBooks(pieces, room, rowH) {
+  const widthOf = (piece) => Number(piece.dataset.w) + SPINE_GAP;
+  const reserve = rowH * 0.432 + 1 + SPINE_GAP; // the bookend (.bookend in styles.css)
+  const pages = [[]];
+  let used = reserve;
+  for (const piece of pieces) {
+    if (pages.at(-1).length && used + widthOf(piece) > room) {
+      pages.push([]);
+      used = reserve;
+    }
+    pages.at(-1).push(piece);
+    used += widthOf(piece);
+  }
+  pages.forEach((page) => page.push(bookend()));
+  return pages;
+}
+
+// DVDs (all one width) fill their shelf edge to edge: the fewest pages they fit on, the items shared out
+// evenly between them, and the spines on each page widened to reach the far end
+function packDvds(pieces, room, rowH, type) {
+  const w = Number(pieces[0].dataset.w);
+  const lean = type === "show" ? rowH * 0.8 * 0.208 : 0; // the last show leans on the one before it (styles.css)
+  const across = (k) => k * (w + SPINE_GAP) - SPINE_GAP;
+  const sizes = (n) => Array.from({ length: n }, (_, i) => Math.floor(pieces.length / n) + (i < pieces.length % n ? 1 : 0));
+  let n = 1;
+  while (n < pieces.length && sizes(n).some((k, i) => across(k) + (i === n - 1 && k > 1 ? lean : 0) > room)) n++;
+  let at = 0;
+  return sizes(n).map((k, i) => {
+    const page = pieces.slice(at, (at += k));
+    const free = room - (i === n - 1 && k > 1 ? lean : 0) - (k - 1) * SPINE_GAP;
+    const wide = Math.min(DVD_MAX_W, Math.max(w, Math.floor((free / k) * 10) / 10));
+    page.forEach((piece) => piece.style.setProperty("--w", `${wide}px`));
+    return page;
+  });
+}
+
+// Paging for one section: the arrows and dots appear only when it has more than one page. show() lays
+// out new pages and opens the one holding `keep` (the selected item), if it's in this section.
+function makePager(el, label) {
+  const track = el.querySelector(".carousel__track");
+  let count = 0, index = 0;
+  const go = (i) => {
+    index = (i + count) % count;
+    track.style.transform = `translateX(-${index * 100}%)`;
+    el.querySelectorAll(".carousel__dot").forEach((dot, di) => dot.classList.toggle("is-active", di === index));
+  };
+
+  el.addEventListener("keydown", (e) => {
+    if (count < 2) return;
+    if (e.key === "ArrowLeft") go(index - 1);
+    if (e.key === "ArrowRight") go(index + 1);
+  });
+  let touchX = null;
+  track.addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+  track.addEventListener("touchend", (e) => {
+    const dx = touchX === null ? 0 : e.changedTouches[0].clientX - touchX;
+    if (count > 1 && Math.abs(dx) > 40) go(dx > 0 ? index - 1 : index + 1);
+    touchX = null;
+  });
+
+  return {
+    show(pages, keep) {
+      track.replaceChildren(...pages.map((nodes) => {
+        const page = document.createElement("div");
+        page.className = "shelf__page";
+        page.append(...nodes);
+        return page;
+      }));
+      count = pages.length;
+      el.classList.toggle("has-arrows", count > 1);
+      el.querySelectorAll(":scope > .carousel__btn, :scope > .carousel__dots").forEach((n) => n.remove());
+      if (count > 1) {
+        const name = label.toLowerCase();
+        el.insertAdjacentHTML("beforeend", `
+          <button class="carousel__btn carousel__btn--prev" aria-label="Previous ${name}">‹</button>
+          <button class="carousel__btn carousel__btn--next" aria-label="More ${name}">›</button>
+          <div class="carousel__dots">${pages.map((_, i) =>
+            `<button class="carousel__dot" aria-label="Go to page ${i + 1}"></button>`).join("")}</div>
+        `);
+        el.querySelector(".carousel__btn--prev").addEventListener("click", () => go(index - 1));
+        el.querySelector(".carousel__btn--next").addEventListener("click", () => go(index + 1));
+        el.querySelectorAll(".carousel__dot").forEach((dot, i) => dot.addEventListener("click", () => go(i)));
+      }
+      const kept = keep ? [...track.children].findIndex((page) => page.contains(keep)) : -1;
+      go(kept >= 0 ? kept : Math.min(index, count - 1));
+    },
+  };
+}
+
 function spineSize(item, type, pages) {
   const h = hash(item.title);
-  // cases are all one height (shows and movies match); only books vary
+  // DVD cases are all one height (shows and movies match); only books vary
   if (type === "show") return { w: 17, hf: 0.8 };
   if (type === "movie") return { w: 16, hf: 0.8 };
   // thicker for more pages: 250 pages is about 19px, 950 about 39px. Without a page count, the title picks a width.
@@ -242,6 +351,13 @@ function buildAlbum(item, type, onSelect) {
   return album;
 }
 
+// a fresh bookend for each page of books
+function bookend() {
+  const t = document.createElement("template");
+  t.innerHTML = BOOKEND.trim();
+  return t.content.firstChild;
+}
+
 // Art nouveau bookend that closes each page of books, in flat iron black, gold, green and white. It's an
 // L shaped like a lily of the valley: the iron upright rises against the books and arches over like the
 // flower's stem, with white glass bells hanging from it and two stained-glass leaves set in iron below,
@@ -266,6 +382,7 @@ function buildSpine(item, type, onSelect, pages) {
   spine.style.setProperty("--c", colorFor(item));
   spine.style.setProperty("--w", `${w}px`);
   spine.style.setProperty("--hf", hf);
+  spine.dataset.w = w;   // its own width, before packDvds widens it to fill the shelf
   spine.dataset.hf = hf; // its assigned height, before fitSpineTitles stretches it for a long title
   spine.innerHTML = `<span class="book__title">${item.title}</span>`;
   makeSelectable(spine, item, onSelect);

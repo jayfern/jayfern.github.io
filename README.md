@@ -15,6 +15,7 @@ edit sidebar using `partials/nav.html`, connects to (`js/main.js`),
 
 ## when adding stuff
 
+***when adding books***: you need to run cd scripts && npm run covers to update covers and posters
 ***uploading photos***: drop files into `assets/` 
 
 ```html

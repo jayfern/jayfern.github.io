@@ -7,7 +7,7 @@ const byline = (b) => b.author || b.artist || b.creator || b.director || "";
 
 const clean = (s) => String(s || "")
   .replace(/^(cr|dir|by)\.?\s+/i, "")        // "cr. Abdullah Saeed" -> "Abdullah Saeed"
-  .replace(/\s+S\d+(\s*[-–]\s*\d+)?$/i, "")  // "Ted Lasso S1-4" -> "Ted Lasso"
+  .replace(/,?\s+S\d+(\s*[-–]\s*\d+)?$/i, "") // "Ted Lasso S1-4" or "The Bear, S1-4" -> "The Bear"
   .trim();
 const norm = (s) => String(s).toLowerCase().replace(/^the\s+/, "").replace(/[^a-z0-9]+/g, " ").trim();
 

@@ -409,7 +409,7 @@ body.page-reading { background: var(--pale-pink); }
   --row-h: calc((var(--avail) - var(--rows, 5) * var(--board)) / (var(--rows, 5) - var(--album-rows, 0) * (1 - var(--album-scale))));
   --album-row-h: calc(var(--row-h) * var(--album-scale));
   /* just wide enough for --across album cases (with stands and gaps) plus the shelf and frame padding,
-     but at least 400px, which fits 9 shows and 9 movies side by side */
+     but at least 400px */
   --across: 4;
   box-sizing: border-box;
   width: max(400px, calc(var(--across) * (var(--album-row-h) * .66 * 1.136 + 8px) + (var(--across) - 1) * 14px + 40px));
@@ -428,7 +428,8 @@ body.page-reading { background: var(--pale-pink); }
   overflow: hidden;
 }
 .shelf .carousel__track { height: 100%; }
-/* one page of items; a shelf with more than perRow items has several, paged with the arrows */
+/* one page of items, as many as fit across (bookshelf.js packs them); a full shelf has several, paged with
+   the arrows. The padding (PAGE_PAD and PAGE_PAD_ARROWS in bookshelf.js) keeps the arrows off the end items */
 .shelf__page {
   flex: 0 0 100%;
   box-sizing: border-box;
@@ -437,6 +438,7 @@ body.page-reading { background: var(--pale-pink); }
   gap: 2px;
   padding: 0 8px;
 }
+.has-arrows .shelf__page { padding: 0 22px; }
 .shelf__board { height: var(--board); background: var(--wood-lt); }
 /* paging arrows sit over the ends of the shelf; the dots sit on the board below it */
 .shelf-section .carousel__btn {
@@ -498,7 +500,7 @@ body.page-reading { background: var(--pale-pink); }
   --gap: 14px;
   --case-h: min(calc(var(--album-row-h) * .66), calc(((100cqw - (var(--n, 5) - 1) * var(--gap)) / var(--n, 5) - 8px) / 1.136));
 }
-.shelf--cd .shelf__page { container-type: inline-size; gap: var(--gap); padding: 0 10px; }
+.shelf--cd .shelf__page { container-type: inline-size; gap: var(--gap); }
 .album {
   position: relative;
   flex: 0 0 auto;

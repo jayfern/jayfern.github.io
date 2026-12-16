@@ -30,16 +30,28 @@ const getJSON = async (url) => (await fetch(url)).json();
 
 // The site's lookups favor small images; here it's worth a few extra requests for sharper ones.
 // Movies: IMDb's poster for the film the Wikipedia check picks (via the IMDb ID Wikidata lists for
-// that article), since Wikipedia only keeps small posters. Shows: TVmaze's full-size image.
+// that article), since Wikipedia only keeps small posters; with no Wikipedia article, an IMDb title
+// search. Shows: TVmaze's full-size image.
 async function findSharpCover(item, found) {
   if (found.media !== "movie") {
     const url = await lookupCover(item, found);
     return url && url.replace("/medium_portrait/", "/original_untouched/");
   }
   const match = await wikipediaMatch(found.title, clean(byline(item)), "film");
-  if (!match) return null;
+  if (!match) return imdbSearchPoster(found.title).catch(() => null); // e.g. comedy specials, which Wikipedia skips
   return (await imdbPoster(match.page).catch(() => null)) || match.src;
 }
+
+// Search IMDb by title, for films and specials with no Wikipedia article: the poster of the first result
+// whose title matches exactly (accents and punctuation aside) and that is a film, TV special or video.
+const FILM_KINDS = new Set(["movie", "tvMovie", "tvSpecial", "video", "short"]);
+const plain = (s) => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+async function imdbSearchPoster(title) {
+  const d = await getJSON(`https://v3.sg.media-imdb.com/suggestion/x/${encodeURIComponent(plain(title))}.json`);
+  const hit = (d.d || []).find((t) => FILM_KINDS.has(t.qid) && plain(t.l) === plain(title) && t.i?.imageUrl);
+  return hit ? sizedPoster(hit.i.imageUrl) : null;
+}
+const sizedPoster = (url) => url.replace(/\._V1_.*\.jpg$/, `._V1_SX${WIDTH}_.jpg`);
 
 async function imdbPoster(wikipediaPage) {
   const wp = await getJSON(
@@ -53,7 +65,7 @@ async function imdbPoster(wikipediaPage) {
   if (!imdbId) return null;
   const imdb = await getJSON(`https://v3.sg.media-imdb.com/suggestion/x/${imdbId}.json`);
   const url = imdb.d?.find((t) => t.id === imdbId)?.i?.imageUrl;
-  return url && url.replace(/\._V1_.*\.jpg$/, `._V1_SX${WIDTH}_.jpg`);
+  return url && sizedPoster(url);
 }
 
 async function bookPages(title, by) {

@@ -66,20 +66,62 @@
     "cover": "assets/covers/book-ulysses.webp",
     "pages": 736
   },
+  "movie|83": {
+    "cover": "assets/covers/movie-83.webp"
+  },
+  "movie|A Nice Indian Boy": {
+    "cover": "assets/covers/movie-a-nice-indian-boy.webp"
+  },
   "movie|Animals": {
     "cover": "assets/covers/movie-animals.webp"
   },
   "movie|Banshees of Inisherin": {
     "cover": "assets/covers/movie-banshees-of-inisherin.webp"
   },
+  "movie|Bodies Bodies Bodies": {
+    "cover": "assets/covers/movie-bodies-bodies-bodies.webp"
+  },
   "movie|Dorothy": {
     "cover": "assets/covers/movie-dorothy.webp"
+  },
+  "movie|Fire Island": {
+    "cover": "assets/covers/movie-fire-island.webp"
   },
   "movie|Jailer 2": {
     "cover": "assets/covers/movie-jailer-2.webp"
   },
+  "movie|Kabhi Khushi Kabhie Gham": {
+    "cover": "assets/covers/movie-kabhi-khushi-kabhie-gham.webp"
+  },
+  "movie|Marcello Hernández: American Boy": {
+    "cover": "assets/covers/movie-marcello-hern-ndez-american-boy.webp"
+  },
+  "movie|Michael Che: Shot in Minnesota": {
+    "cover": "assets/covers/movie-michael-che-shot-in-minnesota.webp"
+  },
+  "movie|Om Shanti Om": {
+    "cover": "assets/covers/movie-om-shanti-om.webp"
+  },
+  "movie|Project Hail Mary": {
+    "cover": "assets/covers/movie-project-hail-mary.webp"
+  },
+  "movie|Sarah Squirm: Live + in the Flesh": {
+    "cover": "assets/covers/movie-sarah-squirm-live-in-the-flesh.webp"
+  },
+  "movie|Spider-Man: Brand New Day": {
+    "cover": "assets/covers/movie-spider-man-brand-new-day.webp"
+  },
   "movie|Sunrise on the Reaping": {
     "cover": "assets/covers/movie-sunrise-on-the-reaping.webp"
+  },
+  "movie|Superman": {
+    "cover": "assets/covers/movie-superman.webp"
+  },
+  "movie|The Half of It": {
+    "cover": "assets/covers/movie-the-half-of-it.webp"
+  },
+  "movie|Velaiilla Pattadhari": {
+    "cover": "assets/covers/movie-velaiilla-pattadhari.webp"
   },
   "movie|Wildwood": {
     "cover": "assets/covers/movie-wildwood.webp"
@@ -87,19 +129,43 @@
   "movie|You Can See Everything": {
     "cover": "assets/covers/movie-you-can-see-everything.webp"
   },
+  "show|Attack on Titan": {
+    "cover": "assets/covers/show-attack-on-titan.webp"
+  },
   "show|Deli Boys": {
     "cover": "assets/covers/show-deli-boys.webp"
   },
-  "show|Severance,": {
+  "show|Étoile": {
+    "cover": "assets/covers/show-toile.webp"
+  },
+  "show|GLOW": {
+    "cover": "assets/covers/show-glow.webp"
+  },
+  "show|Heated Rivalry": {
+    "cover": "assets/covers/show-heated-rivalry.webp"
+  },
+  "show|Severance": {
     "cover": "assets/covers/show-severance.webp"
   },
   "show|Ted Lasso": {
     "cover": "assets/covers/show-ted-lasso.webp"
   },
-  "show|The Bear,": {
+  "show|The Bear": {
     "cover": "assets/covers/show-the-bear.webp"
   },
-  "show|The Rings of Power,": {
+  "show|The Legend of Korra": {
+    "cover": "assets/covers/show-the-legend-of-korra.webp"
+  },
+  "show|The Pitt": {
+    "cover": "assets/covers/show-the-pitt.webp"
+  },
+  "show|The Rings of Power": {
     "cover": "assets/covers/show-the-rings-of-power.webp"
+  },
+  "show|The Vampire Lestat": {
+    "cover": "assets/covers/show-the-vampire-lestat.webp"
+  },
+  "show|Widow's Bay": {
+    "cover": "assets/covers/show-widow-s-bay.webp"
   }
 }

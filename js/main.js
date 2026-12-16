@@ -89,10 +89,10 @@ function initTabs() {
 initTabs();
 
 /* ============================================================
-   CAROUSEL (photos on the theatre page; the shelf pages through its items with it too)
-   Each child of .carousel__track is one slide. Returns goTo(index).
+   CAROUSEL (photos on the theatre page)
+   Each child of .carousel__track is one slide.
    ============================================================ */
-function initCarousel(root, slideName = "photo") {
+function initCarousel(root) {
   const track = root.querySelector(".carousel__track");
   const slides = Array.from(track?.children || []);
   const prevBtn = root.querySelector(".carousel__btn--prev");
@@ -105,7 +105,7 @@ function initCarousel(root, slideName = "photo") {
   slides.forEach((_, i) => {
     const dot = document.createElement("button");
     dot.className = "carousel__dot";
-    dot.setAttribute("aria-label", `Go to ${slideName} ${i + 1}`);
+    dot.setAttribute("aria-label", `Go to photo ${i + 1}`);
     dot.addEventListener("click", () => goTo(i));
     dotsWrap.appendChild(dot);
   });
@@ -137,7 +137,6 @@ function initCarousel(root, slideName = "photo") {
   });
 
   goTo(0);
-  return goTo;
 }
 document.querySelectorAll("[data-carousel]").forEach((root) => initCarousel(root));
 
