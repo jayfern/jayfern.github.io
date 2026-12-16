@@ -1,0 +1,14 @@
+#!/bin/sh
+# When a commit changes data/books.json, fetch covers for any new items first and add them to the commit.
+# Stops the commit if an item gets no cover (the script says which, and how to fix it).
+# Turned on for this clone with:  git config core.hooksPath .githooks
+# To commit anyway:  git commit --no-verify
+
+git diff --cached --name-only | grep -qx "data/books.json" || exit 0
+
+echo "books.json changed: fetching covers for new items..."
+node scripts/fetch-covers.js || {
+  echo "Commit stopped: see above. (git commit --no-verify skips this check.)"
+  exit 1
+}
+git add data/shelf-info.json assets/covers
