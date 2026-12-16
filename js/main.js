@@ -41,35 +41,6 @@ async function loadNav() {
 loadNav();
 
 /* ============================================================
-   THEATRE PAGE
-   The productions list is plain HTML in theatre.html. Photos come from data/theatre.json:
-     "photos": [{ src, caption }]  (src empty = placeholder box)
-   ============================================================ */
-async function renderTheatre() {
-  const photos = document.getElementById("theatre-photos");
-  if (!photos) return;
-
-  try {
-    const res = await fetch("data/theatre.json");
-    if (!res.ok) throw new Error("theatre.json not found");
-    const data = await res.json();
-
-    if (photos && Array.isArray(data.photos)) {
-      photos.innerHTML = data.photos.map((ph) => `
-        <figure class="theatre-photo">
-          ${ph.src
-            ? `<img src="${ph.src}" alt="${ph.caption || ""}" loading="lazy">`
-            : `<div class="theatre-photo__ph">PHOTO</div>`}
-          ${ph.caption ? `<figcaption>${ph.caption}</figcaption>` : ""}
-        </figure>`).join("");
-    }
-  } catch (err) {
-    console.error("Theatre content failed to load:", err);
-  }
-}
-renderTheatre();
-
-/* ============================================================
    TABS (theatre page)
    A [data-tabs] bar of role="tab" buttons; each button's aria-controls is the id of the
    panel it shows ("panel-NAME"). The open tab goes in the URL as #NAME, so
@@ -170,10 +141,6 @@ function initCarousel(root, slideName = "photo") {
 }
 document.querySelectorAll("[data-carousel]").forEach((root) => initCarousel(root));
 
-
-/* ============================================================
-   FOOTER YEAR
-   ============================================================ */
 /* ============================================================
    HERO LEVER 
    ============================================================ */
@@ -199,7 +166,6 @@ async function initLever() {
   // start on the first entry, so the JSON is the only place the phrases need editing
   target.textContent = phrases[0].text;
   if (hint) hint.textContent = phrases[0].hint;
-
 
   // hold the phrase box at the height of the tallest phrase (wrapped to the current width),
   // so the slot machine and icons below never shift. Re-measured when the window resizes.
@@ -519,13 +485,17 @@ document.querySelectorAll(".hero__title, #about h2").forEach((el) => {
 });
 // clicking anything that glows lights everything and rolls the tagline on: the name, "about", both
 // photos, the vine (its stem and arrow), the tagline, the social icons and the menu sidebar (the slot
-// machine does the same from its own handler)
+// machine does the same from its own handler). The menu's own links and toggle are left out, so using
+// the menu doesn't change the tagline
 function lightUp() {
   flashNeon(document.documentElement, "is-neon");
   rollTagline();
 }
 const GLOWS = ".hero__title, #about h2, .hero-photo, .about__portrait img, .vine__hit, .vine__arrow, .hero__swap, .hero__social a, .program-nav";
-document.addEventListener("click", (e) => { if (e.target.closest?.(GLOWS)) lightUp(); });
+const MENU_CONTROLS = ".program-nav a, .program-nav button";
+document.addEventListener("click", (e) => {
+  if (e.target.closest?.(GLOWS) && !e.target.closest(MENU_CONTROLS)) lightUp();
+});
 
 /* ============================================================
    MEADOW - overgrown grass along the bottom of the home page: up from the bottom of the footer,
@@ -592,20 +562,20 @@ function drawMeadow() {
   };
   // one layer of grass, grown in tufts rather than a level lawn: each tuft has its own height, fans out
   // from its root, and some are only stubble, with low blades scattered between them
-  const grass = (lo, hi, tones, dense = () => 1, most = Infinity, lift = null) => {
+  const grass = (lo, hi, tones, lift = null) => {
     const banked = !!lift;
     let out = banked ? mound(lift, tones[0]) : "";
     // blades on a bank are rooted a little way down into it, so their flat ends never show
     const root = banked ? (x) => ground - lift(x) + Math.min(6, lift(x)) : () => ground;
     lift = lift || (() => 0);
-    for (let x = left + r(0, 20); x < left + width; x += r(6, 20) / dense(x)) {
+    for (let x = left + r(0, 20); x < left + width; x += r(6, 20)) {
       const roll = r(0, 1); // now and then a patch of stubble, or a tuft shooting up past the rest
       const tall = roll < 0.12 ? r(0.1, 0.25) : roll > 0.88 ? r(hi, 1) : r(lo, hi);
       const spread = r(5, 14), count = Math.round(r(6, 13));
       for (let i = 0; i < count; i++) {
         const off = r(-1, 1), bx = x + off * spread;
         if (bx < left + 2 || bx > left + width - 2) continue;
-        const h = Math.min(most, reach(bx) * tall * r(0.55, 1.1) * (1 - Math.abs(off) * 0.35));
+        const h = reach(bx) * tall * r(0.55, 1.1) * (1 - Math.abs(off) * 0.35);
         if (h > 3) out += blade(bx, h + ground - root(bx) - lift(bx), tones[Math.floor(r(0, tones.length))], off * h * 0.35 + r(-0.12, 0.12) * h, root(bx));
       }
       const gx = x + r(8, 18);
@@ -630,8 +600,8 @@ function drawMeadow() {
   svg.setAttribute("aria-hidden", "true");
   // tall soft grass at the back on the highest banks, then shorter grass on lower ones, a thick sward
   // along the footer, and short grass in front
-  svg.innerHTML = `<g class="meadow__grass">${grass(0.55, 1, ["pale", "pale", "sage"], undefined, Infinity, bank(60))}</g>
-    <g class="meadow__grass">${grass(0.3, 0.8, ["sage", "mid", "pale"], undefined, Infinity, bank(30))}</g>
+  svg.innerHTML = `<g class="meadow__grass">${grass(0.55, 1, ["pale", "pale", "sage"], bank(60))}</g>
+    <g class="meadow__grass">${grass(0.3, 0.8, ["sage", "mid", "pale"], bank(30))}</g>
     <g class="meadow__grass">${sward(["sage", "mid", "mid", "pale"])}</g>
     <g class="meadow__grass">${grass(0.1, 0.45, ["mid", "deep", "sage"])}</g>`;
   document.body.appendChild(svg);
@@ -686,5 +656,6 @@ if (document.getElementById("about") && document.querySelector(".about__portrait
   });
 }
 
+// footer year
 const yearEl = document.getElementById("year");
 if (yearEl) yearEl.textContent = new Date().getFullYear();

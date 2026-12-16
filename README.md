@@ -12,18 +12,10 @@
 
 edit sidebar using `partials/nav.html`, connects to (`js/main.js`),
 
-## how to run locally
-
-```bash
-python3 -m http.server 8000
-```
-then open `http://localhost:8000`.
 
 ## when adding stuff
 
-***uploading photos***: drop files into `assets/images/` and swap the
-placeholder `div`s (`.portrait-frame`, `.carousel__slide`) for 
-`<img>` tags:
+***uploading photos***: drop files into `assets/` 
 
 ```html
 <div class="carousel__slide">
@@ -34,27 +26,11 @@ placeholder `div`s (`.portrait-frame`, `.carousel__slide`) for
 
 ***reuploading resume*** — switch out whatever is in `assets/resume.pdf`; 
 
-***media shelf*** — edit `data/books.json`. It has two parts:
-```json
-{
-  "current": { "title": "...", "author": "...", "color": "#1F3329", "progress": 62, "review": "..." },
-  "shelf": [
-    { "title": "...", "author": "...", "color": "#4B5D53", "height": 210, "review": "..." }
-  ]
-}
-```
-`current` is the big feature book at the top of the Reading page.
-`shelf` is everything else — each entry becomes one spine. `color`
-sets the spine color, `height` (px) varies spine height
-
-***adding new technical projects*** — duplicate a `.project-card` block in
-`technical.html`.
-
-***adding theatre entries*** — duplicate `.playbill-entry` blocks in `theatre.html`.
+***media shelf*** — edit `data/books.json`.
 
 ***photo carousels*** — duplicate a `.carousel__slide` block inside
 `.carousel__track` in `theatre.html` for more photos. The carousel
 JS in `main.js` auto-detects however many slides exist — no other
 changes needed.
 
-***blog embed*** in `js/main.js`, set `SITE_URL` to your site's URL. 
+***blog embed*** in `js/main.js`, set `SITE_URL` to site's URL. 
