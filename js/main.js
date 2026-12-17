@@ -26,16 +26,29 @@ async function loadNav() {
   toggle.innerHTML = "<span></span><span></span><span></span>";
   mount.appendChild(toggle);
 
+  // on narrow screens (where the toggle shows) the menu is a dropdown: the toggle or the word "menu" opens
+  // and closes it; picking a page, clicking anywhere else or pressing Escape closes it
   const list = mount.querySelector(".program-nav__list");
-  toggle.addEventListener("click", () => {
-    const isOpen = list.classList.toggle("is-open");
-    toggle.setAttribute("aria-expanded", String(isOpen));
+  const setOpen = (open) => {
+    list.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+  };
+  const isDropdown = () => getComputedStyle(toggle).display !== "none";
+  toggle.addEventListener("click", () => setOpen(!list.classList.contains("is-open")));
+  mount.querySelector(".program-nav__brand")?.addEventListener("click", (e) => {
+    if (!isDropdown()) return; // wide screens: the menu is always shown, and "menu" goes to the home page
+    e.preventDefault();
+    setOpen(!list.classList.contains("is-open"));
   });
-  list.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      list.classList.remove("is-open");
-      toggle.setAttribute("aria-expanded", "false");
-    });
+  list.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setOpen(false)));
+  document.addEventListener("click", (e) => {
+    if (list.classList.contains("is-open") && !mount.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && list.classList.contains("is-open")) {
+      setOpen(false);
+      toggle.focus();
+    }
   });
 }
 loadNav();

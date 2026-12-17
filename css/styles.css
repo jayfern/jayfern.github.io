@@ -982,7 +982,7 @@ p a:hover { color: var(--accent); text-decoration-color: currentColor; }
    ============================================================ */
 @media (max-width: 880px) {
   .program-nav {
-    width: 100%; height: auto;
+    width: 100%; height: 64px; /* matches main's padding-top and the dropdown's top, so the photo meets the bar */
     flex-direction: row; align-items: center; justify-content: space-between;
     padding: 1rem 1.25rem;
     position: fixed;
@@ -1004,5 +1004,7 @@ p a:hover { color: var(--accent); text-decoration-color: currentColor; }
   .program-nav__list.is-open { opacity: 1; transform: translateY(0); pointer-events: auto; }
   .program-nav__toggle { display: flex; }
   main { margin-left: 0; padding-top: 64px; }
-  .hero { min-height: auto; padding-top: 3rem; padding-bottom: 4rem; }
+  /* the photo runs from the top of the page to the bottom of the hero; only the words get padding */
+  .hero { min-height: auto; }
+  .hero > :first-child { padding: 3rem 0 4rem; }
 }
